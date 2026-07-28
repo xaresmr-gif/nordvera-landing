@@ -1,0 +1,46 @@
+---
+const testimonials = [
+  {
+    name: "Marta Sánchez",
+    text: "El equipo de Nordvera entendió perfectamente lo que buscábamos. Cumplieron los plazos y los acabados son espectaculares. Totalmente recomendables.",
+    project: "Reforma Integral en Centro"
+  },
+  {
+    name: "Javier López",
+    text: "Un proceso transparente y sin sorpresas. Desde el primer boceto hasta la entrega de llaves nos hemos sentido muy bien asesorados. Nuestra cocina parece otra.",
+    project: "Rehabilitación de Cocina"
+  },
+  {
+    name: "Elena Gómez",
+    text: "Tienen un gusto exquisito para el interiorismo. Han convertido nuestro local en el espacio premium que queríamos para nuestra marca.",
+    project: "Diseño de Local Comercial"
+  }
+];
+---
+<section class="py-24 bg-nordvera-light relative overflow-hidden">
+  <div class="absolute -top-40 -right-40 w-96 h-96 border-[1px] border-nordvera-gold/30 rounded-full opacity-50"></div>
+  <div class="absolute -bottom-40 -left-40 w-96 h-96 border-[1px] border-nordvera-gold/30 rounded-full opacity-50"></div>
+
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-16">
+      <span class="text-nordvera-gold uppercase tracking-[0.3em] text-sm font-semibold">Testimonios</span>
+      <h2 class="text-4xl md:text-5xl font-secondary text-nordvera-blue mt-4 mb-6">Opiniones de Clientes</h2>
+      <div class="w-24 h-1 bg-nordvera-gold mx-auto"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {testimonials.map((testimonial) => (
+        <div class="bg-white p-10 shadow-lg rounded-sm relative hover:-translate-y-2 transition-transform duration-300">
+          <svg class="absolute top-6 right-6 w-12 h-12 text-nordvera-gold/20" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <p class="text-nordvera-blue/80 italic font-light mb-8 relative z-10 leading-relaxed">
+            "{testimonial.text}"
+          </p>
+          <div class="border-t border-gray-100 pt-6">
+            <p class="font-bold text-nordvera-blue">{testimonial.name}</p>
+            <p class="text-nordvera-gold text-xs uppercase tracking-wider mt-1">{testimonial.project}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@theme {
+  --color-nordvera-blue: #1A1715; /* Darker, warmer tone instead of stark blue */
+  --color-nordvera-gold: #A37F55; /* Warmer, browner gold */
+  --color-nordvera-accent: #CBA576; /* Lighter accent for buttons */
+  --color-nordvera-light: #F5EFEB; /* Warm cream */
+  --font-primary: 'Montserrat', sans-serif;
+  --font-secondary: 'Playfair Display', serif;
+}

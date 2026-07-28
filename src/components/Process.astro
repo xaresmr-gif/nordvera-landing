@@ -1,0 +1,68 @@
+---
+const steps = [
+  {
+    number: "01",
+    title: "Contacto Inicial",
+    description: "Nos cuentas tu idea y organizamos una primera reunión para entender tus necesidades y visión."
+  },
+  {
+    number: "02",
+    title: "Visita al Inmueble",
+    description: "Nuestros técnicos visitan el espacio para tomar medidas, evaluar el estado actual y ver posibilidades."
+  },
+  {
+    number: "03",
+    title: "Estudio del Proyecto",
+    description: "Desarrollamos una propuesta de diseño e interiorismo adaptada a tus gustos y presupuesto."
+  },
+  {
+    number: "04",
+    title: "Presupuesto Detallado",
+    description: "Entregamos un desglose transparente de materiales y mano de obra sin sorpresas ni costes ocultos."
+  },
+  {
+    number: "05",
+    title: "Ejecución de la Obra",
+    description: "Nuestro equipo propio coordina los gremios cumpliendo rigurosamente los plazos acordados."
+  },
+  {
+    number: "06",
+    title: "Entrega Final",
+    description: "Revisión minuciosa de acabados y entrega de llaves. Tu nuevo espacio está listo para disfrutar."
+  }
+];
+---
+<section class="py-24 bg-white relative">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-20">
+      <span class="text-nordvera-gold uppercase tracking-[0.3em] text-sm font-semibold">Metodología</span>
+      <h2 class="text-4xl md:text-5xl font-secondary text-nordvera-blue mt-4 mb-6">Cómo Trabajamos</h2>
+      <div class="w-24 h-1 bg-nordvera-gold mx-auto"></div>
+      <p class="text-nordvera-blue/70 mt-6 max-w-2xl mx-auto font-light text-lg">
+        Un proceso sencillo, transparente y profesional que inspira total confianza desde el primer día.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-12 relative">
+      <!-- Decorator lines for desktop -->
+      <div class="hidden lg:block absolute top-12 left-[16%] right-[16%] h-[1px] bg-nordvera-gold/20 -z-10"></div>
+      <div class="hidden lg:block absolute top-[280px] left-[16%] right-[16%] h-[1px] bg-nordvera-gold/20 -z-10"></div>
+
+      {steps.map((step) => (
+        <div class="relative group">
+          <div class="flex items-center justify-center mb-6">
+            <div class="w-24 h-24 rounded-full bg-nordvera-light border border-nordvera-gold/30 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-nordvera-gold transition-all duration-500">
+              <span class="font-secondary text-4xl text-nordvera-blue group-hover:text-white transition-colors duration-500">{step.number}</span>
+            </div>
+          </div>
+          <div class="text-center">
+            <h3 class="text-xl font-bold text-nordvera-blue mb-3">{step.title}</h3>
+            <p class="text-nordvera-blue/70 font-light leading-relaxed">
+              {step.description}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
