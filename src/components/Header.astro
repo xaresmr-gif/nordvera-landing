@@ -11,7 +11,7 @@ const links = [
 <header id="siteHeader" class="fixed w-full top-0 z-50 transition-all duration-500 bg-transparent">
   <div class="max-w-7xl mx-auto px-5 md:px-8 h-20 md:h-24 flex items-center justify-between transition-all duration-500" id="headerInner">
     <a href="/" class="flex items-center gap-3 group" aria-label="NORDVERA, inicio">
-      <img src="/brand/monograma.webp" alt="" width="64" height="41" class="h-9 md:h-11 w-auto group-hover:scale-105 transition-transform" />
+      <img src="/brand/monograma.webp" alt="" width="64" height="51" class="h-9 md:h-11 w-auto group-hover:scale-105 transition-transform" />
       <span class="flex flex-col leading-none">
         <span class="text-[1.05rem] md:text-xl tracking-[0.28em] font-medium"><span class="text-nordvera-silver">NORD</span><span class="text-nordvera-gold">VERA</span></span>
         <span class="hidden sm:block text-[0.55rem] tracking-[0.32em] uppercase text-nordvera-silver/70 mt-1.5">Interiorismo &amp; Reformas</span>
@@ -69,7 +69,7 @@ const links = [
       menu.classList.toggle('hidden', !open);
       btn.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
-      header.classList.toggle('bg-nordvera-blue', open);
+      header.style.backgroundColor = open ? '#14110F' : '';
     };
     btn.addEventListener('click', () => toggle(menu.classList.contains('hidden')));
     menu.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', () => toggle(false)));

@@ -15,7 +15,7 @@ import { SITE, REELS } from '../data/site';
       </div>
     </div>
 
-    <div id="reelTrack" class="no-scrollbar flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth px-5 md:px-0 pb-2">
+    <div id="reelTrack" class="no-scrollbar flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth px-5 scroll-pl-5 md:px-0 md:scroll-pl-0 pb-2">
       {REELS.map((r, i) => (
         <button type="button" data-reel={r.id} class="reel-card reveal snap-start shrink-0 w-[70%] sm:w-[42%] lg:w-[calc((100%-4.5rem)/4)] text-left group" data-delay={String((i % 3) + 1)} aria-label={`Ver reel: ${r.title}`}>
           <div class="relative aspect-[9/16] overflow-hidden bg-black">
