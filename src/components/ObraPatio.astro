@@ -1,0 +1,133 @@
+---
+// Segunda obra real: patio interior convertido en parte del salón con lucernario.
+// Sin nombre del cliente (regla de la web).
+const fases = [
+  { n: "01", label: "Antes", title: "Un patio interior sin uso", text: "Un patio cerrado entre tabiques, separado del salón y de la cocina. Luz, pero ningún uso.", img: "/obras/patio/antes.webp" },
+  { n: "02", label: "Demolición", title: "Abrimos el patio a la casa", text: "Retiramos tabiques y perfilería para unir patio, salón y cocina en un solo espacio.", img: "/obras/patio/abierto.webp" },
+  { n: "03", label: "Lucernario", title: "Cristal sobre vigas", text: "Cubrimos el patio con un lucernario de vidrio sobre vigas para que la luz natural llegue al centro de la vivienda.", img: "/obras/patio/lucernario-obra.webp" },
+  { n: "04", label: "Resultado", title: "El comedor bajo el cielo", text: "Suelo continuo en toda la planta, focos integrados en las vigas y el comedor justo donde antes estaba el patio.", img: "/obras/patio/resultado-comedor.webp" },
+];
+const galeria = [
+  { img: "/obras/patio/resultado-salon.webp", alt: "Salón y comedor unidos bajo los lucernarios" },
+  { img: "/obras/patio/resultado-lucernario.webp", alt: "Lucernario visto desde abajo, con focos en la viga" },
+  { img: "/obras/patio/resultado-cocina.webp", alt: "Vista hacia la cocina y la escalera" },
+  { img: "/obras/patio/resultado-luz.webp", alt: "La luz cenital entrando hasta el salón" },
+  { img: "/obras/patio/resultado-terraza.webp", alt: "Salón abierto a la terraza" },
+];
+---
+<section id="obra-patio" class="bg-nordvera-ink text-nordvera-light py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex flex-col lg:grid lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-20 lg:items-center">
+      <div class="order-2 lg:order-1">
+        <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5">Obra real · Córdoba</p>
+        <h2 class="reveal text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] mb-6" data-delay="1">Del patio olvidado<br/><span class="text-nordvera-gold">al comedor con más luz</span></h2>
+        <p class="reveal text-nordvera-light/70 text-lg font-light mb-10 max-w-lg" data-delay="2">
+          Convertimos un patio interior en el comedor de la casa, bajo un lucernario que llena de luz toda la planta. Recorre la obra fase a fase.
+        </p>
+
+        <ol id="fasesList" class="space-y-2" role="tablist" aria-label="Fases de la obra">
+          {fases.map((f, i) => (
+            <li>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={i === 0 ? "true" : "false"}
+                data-i={String(i)}
+                class="fase-btn group w-full text-left flex gap-5 items-start p-4 md:p-5 rounded-xl border border-transparent transition-all duration-300 aria-selected:border-nordvera-gold/40 aria-selected:bg-white/[0.04] hover:bg-white/[0.03]"
+              >
+                <span class="text-nordvera-gold font-extrabold text-sm pt-1 w-6 shrink-0">{f.n}</span>
+                <span class="flex-1">
+                  <span class="block text-[11px] tracking-[0.25em] uppercase text-nordvera-light/45 mb-1">{f.label}</span>
+                  <span class="block text-lg md:text-xl font-bold">{f.title}</span>
+                  <span class="fase-text block text-nordvera-light/65 font-light mt-2 leading-relaxed">{f.text}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="order-1 lg:order-2 sticky top-[72px] z-10 bg-nordvera-ink pb-2 lg:static lg:pb-0">
+        <div id="faseStage" class="relative h-[46vh] lg:h-auto lg:aspect-[3/4] rounded-2xl overflow-hidden bg-black shadow-2xl">
+          {fases.map((f, i) => (
+            <img
+              src={f.img}
+              alt={`${f.label}: ${f.title}`}
+              loading="lazy"
+              class={`fase-img absolute inset-0 w-full h-full object-cover transition-all duration-700 ${i === 0 ? "opacity-100 scale-100" : "opacity-0 scale-105"}`}
+            />
+          ))}
+          <div class="absolute top-4 left-4 flex gap-1.5" aria-hidden="true">
+            {fases.map((_, i) => (
+              <span class="fase-dot h-1.5 rounded-full transition-all duration-500 bg-white/40" style={i === 0 ? "width:28px;background:#D9A62E" : "width:10px"}></span>
+            ))}
+          </div>
+          <span id="faseLabel" class="absolute bottom-4 left-4 bg-nordvera-gold text-nordvera-blue text-[11px] font-extrabold tracking-[0.2em] uppercase px-3 py-1.5 rounded-full">{fases[0].label}</span>
+        </div>
+        <p class="text-center text-[11px] tracking-[0.3em] uppercase text-nordvera-light/40 mt-3">Toca cada fase</p>
+      </div>
+    </div>
+    <!-- Galería del resultado -->
+    <div class="mt-20 md:mt-28">
+      <div class="flex items-end justify-between gap-6 mb-8">
+        <h3 class="reveal text-2xl md:text-4xl font-extrabold tracking-tight">Así quedó</h3>
+        <p class="reveal text-[11px] tracking-[0.3em] uppercase text-nordvera-light/40" data-delay="1">Desliza →</p>
+      </div>
+      <div class="no-scrollbar flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 pb-2">
+        {galeria.map((g, i) => (
+          <figure class="reveal snap-start shrink-0 w-[78%] sm:w-[45%] lg:w-[31%] aspect-[3/4] rounded-2xl overflow-hidden group" data-delay={String((i % 3) + 1)}>
+            <img src={g.img} alt={g.alt} loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fase-btn[aria-selected="false"] .fase-text { display: none; }
+</style>
+
+<script>
+  const btns = Array.from(document.querySelectorAll<HTMLButtonElement>(".fase-btn"));
+  const imgs = Array.from(document.querySelectorAll<HTMLImageElement>(".fase-img"));
+  const dots = Array.from(document.querySelectorAll<HTMLSpanElement>(".fase-dot"));
+  const label = document.getElementById("faseLabel");
+  const stage = document.getElementById("faseStage");
+  let current = 0;
+  let timer: number | undefined;
+  let touched = false;
+
+  function show(i: number) {
+    current = i;
+    btns.forEach((b, j) => b.setAttribute("aria-selected", j === i ? "true" : "false"));
+    imgs.forEach((im, j) => {
+      im.classList.toggle("opacity-100", j === i);
+      im.classList.toggle("scale-100", j === i);
+      im.classList.toggle("opacity-0", j !== i);
+      im.classList.toggle("scale-105", j !== i);
+    });
+    dots.forEach((d, j) => {
+      d.style.width = j === i ? "28px" : "10px";
+      d.style.background = j === i ? "#D9A62E" : "";
+    });
+    const lab = btns[i].querySelector("span span");
+    if (label && lab) label.textContent = lab.textContent;
+  }
+
+  btns.forEach((b, i) => b.addEventListener("click", () => { touched = true; window.clearInterval(timer); show(i); }));
+  stage?.addEventListener("click", () => { touched = true; window.clearInterval(timer); show((current + 1) % btns.length); });
+
+  // Avanza solo mientras la sección está a la vista y nadie ha tocado
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (stage && !reduce) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        window.clearInterval(timer);
+        if (e.isIntersecting && !touched) {
+          timer = window.setInterval(() => show((current + 1) % btns.length), 3500);
+        }
+      });
+    }, { threshold: 0.5 }).observe(stage);
+  }
+</script>

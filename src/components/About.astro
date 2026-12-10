@@ -1,6 +1,17 @@
 ---
-const manifesto = "Somos un estudio de reformas e interiorismo de Córdoba. Diseñamos, coordinamos y ejecutamos tu obra con un único interlocutor, para que tú solo te preocupes de disfrutar el resultado.";
+const manifesto = "Somos una empresa familiar de reformas e interiorismo de Córdoba. Padre e hijo: dos generaciones de oficio que diseñan, coordinan y ejecutan tu obra con un único interlocutor, para que tú solo te preocupes de disfrutar el resultado.";
 const words = manifesto.split(" ");
+
+const stats = [
+  { value: 30, prefix: "+", suffix: "", label: "años de oficio a pie de obra" },
+  { value: 20, prefix: "", suffix: "", label: "proyectos completos dirigidos, más de la mitad de gran tamaño" },
+  { value: 2, prefix: "", suffix: "", label: "generaciones trabajando juntas en cada obra" },
+];
+
+const family = [
+  { role: "Dirección y proyecto", text: "El hijo dirige la empresa desde los 20 años: diseño, presupuesto, compras y trato directo contigo de principio a fin." },
+  { role: "Encargado de obras", text: "El padre, con más de 30 años en el sector y obras incontables a sus espaldas, organiza a los oficios y vigila cada detalle en la obra." },
+];
 
 const pillars = [
   {
@@ -31,6 +42,28 @@ const promises = [
     <p id="manifesto" class="fill-text text-[1.9rem] leading-[1.18] sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
       {words.map((w) => <span>{w} </span>)}
     </p>
+  </div>
+
+  <!-- Familia y cifras -->
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pb-20">
+    <div class="grid sm:grid-cols-3 gap-10 sm:gap-6 border-y border-nordvera-light/10 py-12">
+      {stats.map((s, i) => (
+        <div class="reveal" data-delay={String(i + 1)}>
+          <p class="text-6xl md:text-7xl font-extrabold text-nordvera-gold leading-none">
+            {s.prefix}<span class="count-up" data-to={String(s.value)}>{s.value}</span>{s.suffix}
+          </p>
+          <p class="mt-3 text-nordvera-light/70 font-light max-w-[16rem]">{s.label}</p>
+        </div>
+      ))}
+    </div>
+    <div class="grid md:grid-cols-2 gap-6 mt-12">
+      {family.map((f, i) => (
+        <article class="reveal rounded-2xl border border-nordvera-gold/25 bg-white/[0.03] p-8 md:p-10" data-delay={String(i + 1)}>
+          <p class="text-nordvera-gold text-xs tracking-[0.3em] uppercase font-semibold mb-4">{f.role}</p>
+          <p class="text-lg md:text-xl font-light leading-relaxed text-nordvera-light/85">{f.text}</p>
+        </article>
+      ))}
+    </div>
   </div>
 
   <!-- Qué hacemos -->
@@ -82,4 +115,29 @@ const promises = [
     };
     addEventListener('scroll', update, { passive: true }); update();
   })();
+</script>
+
+<script>
+  // Cifras que cuentan hacia arriba al aparecer
+  const nums = document.querySelectorAll<HTMLElement>(".count-up");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target as HTMLElement;
+        io.unobserve(el);
+        const to = Number(el.dataset.to);
+        const start = performance.now();
+        const step = (t: number) => {
+          const p = Math.min(1, (t - start) / 1400);
+          el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        el.textContent = "0";
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach((n) => io.observe(n));
+  }
 </script>
