@@ -1,75 +1,30 @@
 ---
-const services = [
-  {
-    title: "Reformas Integrales",
-    description: "Renovación completa de viviendas optimizando la distribución y modernizando las instalaciones.",
-    image: "/images/living_room.png"
-  },
-  {
-    title: "Cocinas",
-    description: "Diseño y montaje de cocinas modernas, funcionales y adaptadas a tu estilo de vida.",
-    image: "/images/kitchen.png"
-  },
-  {
-    title: "Baños",
-    description: "Transformamos tu baño en un espacio de relax con materiales elegantes y resistentes.",
-    image: "/images/bathroom.png"
-  },
-  {
-    title: "Locales Comerciales",
-    description: "Adaptamos espacios comerciales para que reflejen la identidad de tu marca y atraigan clientes.",
-    image: "/images/service_locales.png"
-  },
-  {
-    title: "Pladur",
-    description: "Instalación de tabiquería seca, falsos techos y muebles de obra con acabados perfectos.",
-    image: "/images/service_pladur.png"
-  },
-  {
-    title: "Solados y Revestimientos",
-    description: "Colocación de pavimentos, tarimas y azulejos de primera calidad con nivelación impecable.",
-    image: "/images/service_solados.png"
-  },
-  {
-    title: "Iluminación",
-    description: "Proyectos de iluminación LED e indirecta para crear atmósferas cálidas y eficientes.",
-    image: "/images/service_iluminacion.png"
-  },
-  {
-    title: "Exteriores y Terrazas",
-    description: "Acondicionamiento de zonas exteriores para disfrutar al máximo del aire libre en tu hogar.",
-    image: "/images/service_exteriores.png"
-  }
-];
----
-<section id="servicios" class="py-24 bg-white relative">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center mb-16">
-      <span class="text-nordvera-gold uppercase tracking-[0.3em] text-sm font-semibold">Nuestra Experiencia</span>
-      <h2 class="text-4xl md:text-5xl font-secondary text-nordvera-blue mt-4 mb-6">Catálogo de Servicios</h2>
-      <div class="w-24 h-1 bg-nordvera-gold mx-auto"></div>
-    </div>
+import Carousel from './Carousel.astro';
+import { whatsapp } from '../data/site';
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {services.map((service, index) => (
-        <div class="group relative overflow-hidden bg-nordvera-light cursor-pointer rounded-sm shadow-sm hover:shadow-xl transition-shadow duration-300">
-          <div class="aspect-w-4 aspect-h-3 overflow-hidden bg-gray-200">
-            <img 
-              src={service.image} 
-              alt={service.title} 
-              class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"
-              onerror="this.src='/images/living_room.png'"
-            />
-          </div>
-          <div class="p-6 border-t border-nordvera-gold/20">
-            <h3 class="text-xl font-secondary text-nordvera-blue mb-3 group-hover:text-nordvera-gold transition-colors">{service.title}</h3>
-            <p class="text-nordvera-blue/70 text-sm font-light leading-relaxed">
-              {service.description}
-            </p>
-          </div>
-          <div class="absolute bottom-0 left-0 w-0 h-1 bg-nordvera-gold group-hover:w-full transition-all duration-500 ease-out"></div>
-        </div>
-      ))}
+// Fotos provisionales: se sustituirán por fotos de obras reales de NORDVERA.
+const services = [
+  { title: "Reformas integrales", text: "Renovamos la vivienda completa: distribución, instalaciones y acabados.", image: "/images/living_room.webp" },
+  { title: "Cocinas", text: "Cocinas funcionales y a medida, pensadas para cómo vives.", image: "/images/kitchen.webp" },
+  { title: "Baños", text: "Baños cómodos y fáciles de mantener, con materiales resistentes.", image: "/images/bathroom.webp" },
+  { title: "Locales comerciales", text: "Espacios que reflejan tu marca y atraen clientes.", image: "/images/service_locales.webp" },
+  { title: "Pladur", text: "Tabiques, falsos techos y muebles de obra con buen acabado.", image: "/images/service_pladur.webp" },
+  { title: "Suelos y revestimientos", text: "Pavimentos, tarimas y azulejos bien nivelados.", image: "/images/service_solados.webp" },
+  { title: "Iluminación", text: "Luz LED e indirecta para ambientes cálidos y eficientes.", image: "/images/service_iluminacion.webp" },
+  { title: "Exteriores y terrazas", text: "Patios y terrazas listos para disfrutar al aire libre.", image: "/images/service_exteriores.webp" },
+].map((s) => ({
+  ...s,
+  href: whatsapp(`Hola, me interesa información sobre: ${s.title.toLowerCase()}`),
+  cta: "Consultar",
+}));
+---
+<section id="servicios" class="py-24 bg-nordvera-blue relative">
+  <div class="max-w-7xl mx-auto md:px-6">
+    <div class="px-6 md:px-0 mb-12 max-w-2xl">
+      <span class="text-nordvera-gold uppercase tracking-[0.3em] text-sm font-semibold">Qué hacemos</span>
+      <h2 class="text-4xl md:text-5xl font-secondary text-white mt-4 mb-4">Servicios</h2>
+      <p class="text-nordvera-light/70 font-light text-lg">Desde una reforma completa hasta un baño o la iluminación de un salón. Toca cualquier servicio para consultarnos por WhatsApp.</p>
     </div>
+    <Carousel items={services} id="servicios" />
   </div>
 </section>

@@ -1,17 +1,56 @@
 ---
 import '../styles/global.css';
-const { title = "Nordvera | Interiorismo & Reformas" } = Astro.props;
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { SITE } from '../data/site';
+
+const {
+  title = "NORDVERA | Reformas e interiorismo en Córdoba",
+  description = "Reformas integrales, cocinas, baños, locales comerciales e interiorismo en Córdoba y alrededores. Pide tu visita sin compromiso por WhatsApp.",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE.url).toString();
+const ogImage = new URL('/og-image.jpg', SITE.url).toString();
+
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: SITE.name,
+  url: SITE.url,
+  image: ogImage,
+  logo: new URL('/logo-192.png', SITE.url).toString(),
+  telephone: SITE.phoneIntl,
+  email: SITE.email,
+  areaServed: { "@type": "City", name: "Córdoba" },
+  address: { "@type": "PostalAddress", addressLocality: "Córdoba", addressRegion: "Andalucía", addressCountry: "ES" },
+  sameAs: [SITE.instagram],
+};
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/jpeg" href="/logo.jpeg" />
-		<meta name="generator" content={Astro.generator} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
-		
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<meta name="theme-color" content="#1A1715" />
+		<link rel="icon" type="image/png" href="/logo-192.png" />
+		<link rel="apple-touch-icon" href="/logo-192.png" />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- Vista previa al compartir el enlace (WhatsApp, Instagram, Facebook) -->
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_ES" />
+		<meta property="og:site_name" content="NORDVERA" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+
 		<!-- Google Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,5 +58,6 @@ const { title = "Nordvera | Interiorismo & Reformas" } = Astro.props;
 	</head>
 	<body class="font-primary text-nordvera-blue bg-nordvera-light overflow-x-hidden antialiased">
 		<slot />
+		<WhatsAppFloat />
 	</body>
 </html>
