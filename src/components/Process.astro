@@ -1,68 +1,52 @@
 ---
 const steps = [
-  {
-    number: "01",
-    title: "Contacto Inicial",
-    description: "Nos cuentas tu idea y organizamos una primera reunión para entender tus necesidades y visión."
-  },
-  {
-    number: "02",
-    title: "Visita al Inmueble",
-    description: "Nuestros técnicos visitan el espacio para tomar medidas, evaluar el estado actual y ver posibilidades."
-  },
-  {
-    number: "03",
-    title: "Estudio del Proyecto",
-    description: "Desarrollamos una propuesta de diseño e interiorismo adaptada a tus gustos y presupuesto."
-  },
-  {
-    number: "04",
-    title: "Presupuesto Detallado",
-    description: "Entregamos un desglose transparente de materiales y mano de obra sin sorpresas ni costes ocultos."
-  },
-  {
-    number: "05",
-    title: "Ejecución de la Obra",
-    description: "Nuestro equipo propio coordina los gremios cumpliendo rigurosamente los plazos acordados."
-  },
-  {
-    number: "06",
-    title: "Entrega Final",
-    description: "Revisión minuciosa de acabados y entrega de llaves. Tu nuevo espacio está listo para disfrutar."
-  }
+  { title: "Nos cuentas tu idea", text: "Por WhatsApp, por teléfono o en persona. Sin compromiso." },
+  { title: "Visitamos tu casa o local", text: "Tomamos medidas, vemos el estado real y te proponemos opciones." },
+  { title: "Diseño y presupuesto desglosado", text: "Materiales y mano de obra por separado, con marca y modelo, y qué incluye y qué no." },
+  { title: "Plazos y pagos por escrito", text: "Calendario de obra y pagos por fases, firmados antes de empezar." },
+  { title: "Ejecución coordinada", text: "Nosotros coordinamos a todos los oficios y te informamos de cada avance." },
+  { title: "Entrega y revisión", text: "Repasamos juntos cada detalle antes de darte las llaves." },
 ];
 ---
-<section class="py-24 bg-white relative">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center mb-20">
-      <span class="text-nordvera-gold uppercase tracking-[0.3em] text-sm font-semibold">Metodología</span>
-      <h2 class="text-4xl md:text-5xl font-secondary text-nordvera-blue mt-4 mb-6">Cómo Trabajamos</h2>
-      <div class="w-24 h-1 bg-nordvera-gold mx-auto"></div>
-      <p class="text-nordvera-blue/70 mt-6 max-w-2xl mx-auto font-light text-lg">
-        Un proceso sencillo, transparente y profesional que inspira total confianza desde el primer día.
-      </p>
-    </div>
+<section id="proceso" class="bg-nordvera-light text-nordvera-blue py-24 md:py-32">
+  <div class="max-w-5xl mx-auto px-5 md:px-8">
+    <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5 font-semibold">Cómo trabajamos</p>
+    <h2 class="reveal text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] mb-16" data-delay="1">De la primera llamada<br/>a la entrega de llaves</h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-12 relative">
-      <!-- Decorator lines for desktop -->
-      <div class="hidden lg:block absolute top-12 left-[16%] right-[16%] h-[1px] bg-nordvera-gold/20 -z-10"></div>
-      <div class="hidden lg:block absolute top-[280px] left-[16%] right-[16%] h-[1px] bg-nordvera-gold/20 -z-10"></div>
-
-      {steps.map((step) => (
-        <div class="relative group">
-          <div class="flex items-center justify-center mb-6">
-            <div class="w-24 h-24 rounded-full bg-nordvera-light border border-nordvera-gold/30 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-nordvera-gold transition-all duration-500">
-              <span class="font-secondary text-4xl text-nordvera-blue group-hover:text-white transition-colors duration-500">{step.number}</span>
-            </div>
+    <ol id="steps" class="relative">
+      <!-- Línea que se rellena al hacer scroll -->
+      <span class="absolute left-[23px] md:left-[27px] top-2 bottom-2 w-[2px] bg-nordvera-blue/10" aria-hidden="true"></span>
+      <span id="stepsFill" class="absolute left-[23px] md:left-[27px] top-2 w-[2px] h-0 bg-nordvera-gold transition-[height] duration-200" aria-hidden="true"></span>
+      {steps.map((s, i) => (
+        <li class="step relative flex gap-6 md:gap-10 pb-12 last:pb-0">
+          <span class="dot relative z-10 shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-nordvera-blue/20 bg-nordvera-light flex items-center justify-center font-extrabold text-lg text-nordvera-blue/40 transition-all duration-500">{i + 1}</span>
+          <div class="pt-2 md:pt-3">
+            <h3 class="text-xl md:text-2xl font-bold">{s.title}</h3>
+            <p class="text-nordvera-blue/65 font-light mt-2 text-lg max-w-xl">{s.text}</p>
           </div>
-          <div class="text-center">
-            <h3 class="text-xl font-bold text-nordvera-blue mb-3">{step.title}</h3>
-            <p class="text-nordvera-blue/70 font-light leading-relaxed">
-              {step.description}
-            </p>
-          </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    const list = document.getElementById('steps');
+    const fill = document.getElementById('stepsFill');
+    const items = [...list.querySelectorAll('.step')];
+    const update = () => {
+      const mid = innerHeight * 0.6;
+      const r = list.getBoundingClientRect();
+      fill.style.height = Math.max(0, Math.min(r.height - 16, mid - r.top)) + 'px';
+      items.forEach((li) => {
+        const on = li.getBoundingClientRect().top < mid;
+        const d = li.querySelector('.dot');
+        d.classList.toggle('bg-nordvera-gold', on); d.classList.toggle('border-nordvera-gold', on);
+        d.classList.toggle('text-nordvera-blue', on); d.classList.toggle('scale-110', on);
+        d.classList.toggle('text-nordvera-blue/40', !on); d.classList.toggle('bg-nordvera-light', !on);
+      });
+    };
+    addEventListener('scroll', update, { passive: true }); update();
+  })();
+</script>

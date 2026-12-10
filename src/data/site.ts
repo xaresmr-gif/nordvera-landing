@@ -6,11 +6,23 @@ export const SITE = {
   url: "https://www.nordvera.es",
   phone,
   phoneIntl: "+34 681 050 765",
+  phoneShort: "681 050 765",
   email: "nordvera.info@gmail.com",
   instagram: "https://www.instagram.com/nordvera.home/",
   instagramHandle: "@nordvera.home",
-  area: "Córdoba y alrededores",
+  area: "Córdoba y provincia",
+  slogan: "Transformamos espacios. Creamos hogares.",
 };
 
-export const whatsapp = (text = "Hola, quiero solicitar una visita para mi proyecto de reforma") =>
+export const whatsapp = (text = "Hola, quiero pedir presupuesto para una reforma") =>
   `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+// Reels publicados en @nordvera.home (portada en /public/reels)
+export const REELS = [
+  { id: "DgvEfBuofuI", title: "Lo que esconde tu pladur", text: "5 chapuzas reales que encontramos al abrir tabiques.", cover: "/reels/pladur.webp" },
+  { id: "DgnV98ZBd1K", title: "No firmes un presupuesto sin esto", text: "Las 4 cosas que tiene que poner por escrito.", cover: "/reels/presupuesto.webp" },
+  { id: "DgiMa8cqNx1", title: "¿Tu reforma está mal hecha?", text: "5 señales para revisar tu casa mientras lo ves.", cover: "/reels/senales.webp" },
+  { id: "Dgfnwc5Bwr6", title: "4 cosas que se olvidan al reformar", text: "Déjalas planeadas antes de empezar.", cover: "/reels/olvidos.webp" },
+  { id: "Dgp66OVOzRc", title: "Esa mancha no viene de fuera", text: "3 pasos contra el moho por condensación.", cover: "/reels/moho.webp" },
+  { id: "Dgkxl38BRjf", title: "Te has acostumbrado a esto", text: "Lo que ves cada día y te quita comodidad.", cover: "/reels/acostumbrado.webp" },
+];

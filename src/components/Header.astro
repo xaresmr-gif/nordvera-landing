@@ -1,68 +1,75 @@
 ---
 import { SITE, whatsapp } from '../data/site';
 const links = [
-  { href: "#servicios", label: "Servicios" },
-  { href: "#obras", label: "Obras" },
   { href: "#nosotros", label: "Nosotros" },
+  { href: "#obra", label: "Obras" },
+  { href: "#servicios", label: "Servicios" },
+  { href: "#reels", label: "Reels" },
   { href: "#contacto", label: "Contacto" },
 ];
 ---
-<header class="fixed w-full top-0 z-50 bg-nordvera-blue/95 backdrop-blur-sm border-b border-nordvera-gold/20 transition-all duration-300">
-  <div class="max-w-7xl mx-auto px-6 h-20 md:h-24 flex items-center justify-between">
-    <!-- Logo -->
+<header id="siteHeader" class="fixed w-full top-0 z-50 transition-all duration-500 bg-transparent">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-20 md:h-24 flex items-center justify-between transition-all duration-500" id="headerInner">
     <a href="/" class="flex items-center gap-3 group" aria-label="NORDVERA, inicio">
-      <img src="/logo.webp" alt="" width="64" height="64" class="h-12 md:h-16 w-auto object-contain rounded-full border-2 border-nordvera-gold/50 group-hover:scale-105 transition-transform" />
-      <div class="flex-col hidden sm:flex">
-        <span class="text-white font-primary font-bold text-xl tracking-[0.2em]">NORD<span class="text-nordvera-gold">VERA</span></span>
-        <span class="text-nordvera-gold text-[0.6rem] tracking-[0.3em] uppercase">Interiorismo & Reformas</span>
-      </div>
+      <img src="/brand/monograma.webp" alt="" width="64" height="41" class="h-9 md:h-11 w-auto group-hover:scale-105 transition-transform" />
+      <span class="flex flex-col leading-none">
+        <span class="text-[1.05rem] md:text-xl tracking-[0.28em] font-medium"><span class="text-nordvera-silver">NORD</span><span class="text-nordvera-gold">VERA</span></span>
+        <span class="hidden sm:block text-[0.55rem] tracking-[0.32em] uppercase text-nordvera-silver/70 mt-1.5">Interiorismo &amp; Reformas</span>
+      </span>
     </a>
 
-    <!-- Navegación (escritorio) -->
-    <nav class="hidden md:flex items-center gap-10" aria-label="Principal">
+    <nav class="hidden lg:flex items-center gap-9" aria-label="Principal">
       {links.map((l) => (
-        <a href={l.href} class="text-nordvera-light hover:text-nordvera-gold text-sm uppercase tracking-widest transition-colors duration-300">{l.label}</a>
+        <a href={l.href} class="text-nordvera-light/85 hover:text-nordvera-gold text-[0.8rem] uppercase tracking-[0.2em] transition-colors">{l.label}</a>
       ))}
-      <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram de NORDVERA" class="text-nordvera-light hover:text-nordvera-gold transition-colors">
-        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-      </a>
     </nav>
 
-    <!-- Botón presupuesto (escritorio) -->
-    <div class="hidden md:block">
-      <a href={whatsapp()} target="_blank" rel="noopener noreferrer" class="inline-block bg-nordvera-gold text-nordvera-blue font-semibold px-6 py-3 text-sm uppercase tracking-wider hover:bg-white transition-colors duration-300">
+    <div class="hidden lg:flex items-center gap-5">
+      <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram de NORDVERA" class="text-nordvera-light/85 hover:text-nordvera-gold transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <a href={whatsapp()} target="_blank" rel="noopener noreferrer" class="inline-block bg-nordvera-gold text-nordvera-blue font-bold px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-nordvera-light transition-colors">
         Pedir presupuesto
       </a>
     </div>
 
-    <!-- Botón menú (móvil) -->
-    <button id="menuBtn" class="md:hidden text-nordvera-gold focus:outline-none" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-      <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
+    <button id="menuBtn" class="lg:hidden text-nordvera-gold p-2 -mr-2" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="1.6" d="M4 7h16M4 12h16M4 17h10" /></svg>
     </button>
   </div>
 
-  <!-- Menú desplegable (móvil) -->
-  <nav id="mobileMenu" class="md:hidden hidden bg-nordvera-blue border-t border-nordvera-gold/20" aria-label="Menú móvil">
-    <div class="px-6 py-6 flex flex-col gap-5">
+  <nav id="mobileMenu" class="lg:hidden hidden fixed inset-0 top-20 bg-nordvera-blue/98 backdrop-blur" aria-label="Menú móvil">
+    <div class="px-6 pt-10 flex flex-col gap-7">
       {links.map((l) => (
-        <a href={l.href} class="mobile-link text-nordvera-light text-base uppercase tracking-widest">{l.label}</a>
+        <a href={l.href} class="mobile-link text-nordvera-light text-3xl font-extrabold uppercase tracking-wide">{l.label}</a>
       ))}
-      <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" class="text-nordvera-light text-base uppercase tracking-widest">Instagram</a>
-      <a href={whatsapp()} target="_blank" rel="noopener noreferrer" class="mt-2 text-center bg-nordvera-gold text-nordvera-blue font-semibold px-6 py-3 text-sm uppercase tracking-wider">Pedir presupuesto</a>
+      <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" class="text-nordvera-gold text-lg tracking-widest">{SITE.instagramHandle}</a>
+      <a href={whatsapp()} target="_blank" rel="noopener noreferrer" class="mt-4 text-center bg-nordvera-gold text-nordvera-blue font-bold px-6 py-4 text-sm uppercase tracking-[0.18em]">Pedir presupuesto</a>
     </div>
   </nav>
 </header>
 
 <script is:inline>
   (function () {
+    const header = document.getElementById('siteHeader');
+    const inner = document.getElementById('headerInner');
+    const solid = () => {
+      const on = scrollY > 40;
+      header.classList.toggle('bg-nordvera-blue/95', on);
+      header.classList.toggle('backdrop-blur', on);
+      header.classList.toggle('shadow-[0_1px_0_rgba(217,166,46,.25)]', on);
+      inner.classList.toggle('md:h-24', !on);
+      inner.classList.toggle('md:h-18', on);
+    };
+    addEventListener('scroll', solid, { passive: true }); solid();
+
     const btn = document.getElementById('menuBtn');
     const menu = document.getElementById('mobileMenu');
-    if (!btn || !menu) return;
     const toggle = (open) => {
       menu.classList.toggle('hidden', !open);
       btn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      header.classList.toggle('bg-nordvera-blue', open);
     };
     btn.addEventListener('click', () => toggle(menu.classList.contains('hidden')));
     menu.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', () => toggle(false)));

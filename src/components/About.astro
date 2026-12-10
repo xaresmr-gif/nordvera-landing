@@ -1,47 +1,85 @@
 ---
+const manifesto = "Somos un estudio de reformas e interiorismo de Córdoba. Diseñamos, coordinamos y ejecutamos tu obra con un único interlocutor, para que tú solo te preocupes de disfrutar el resultado.";
+const words = manifesto.split(" ");
+
+const pillars = [
+  {
+    title: "Diseño e interiorismo",
+    text: "Antes de mover un ladrillo pensamos contigo la distribución, la luz, los materiales y el estilo. Te asesoramos para que cada decisión tenga sentido en tu día a día y en tu presupuesto.",
+  },
+  {
+    title: "Reforma y ejecución",
+    text: "Reformas integrales y parciales de viviendas y locales: demoliciones, albañilería, pladur, fontanería, electricidad, iluminación, suelos, revestimientos y carpintería. Coordinamos todos los oficios por ti.",
+  },
+  {
+    title: "Acompañamiento",
+    text: "Desde una pequeña renovación hasta una transformación completa, estás informado en cada fase. Sabes qué se hace, cuándo y cuánto cuesta, sin sorpresas.",
+  },
+];
+
+const promises = [
+  { n: "1", title: "Presupuesto desglosado", text: "Materiales y mano de obra por separado, para que sepas exactamente qué pagas." },
+  { n: "2", title: "Marca y modelo", text: "Cada material con su marca y modelo. Nada de «similar» ni «a elegir»." },
+  { n: "3", title: "Qué incluye y qué no", text: "Lo dejamos por escrito desde el principio, sin letra pequeña." },
+  { n: "4", title: "Plazos y pagos por fases", text: "Calendario de obra y pagos ligados a cada fase terminada, firmados por ambas partes." },
+];
 ---
-<section id="nosotros" class="py-24 bg-nordvera-light relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<section id="nosotros" class="relative bg-nordvera-blue text-nordvera-light">
+  <!-- Manifiesto que se ilumina al hacer scroll -->
+  <div class="max-w-6xl mx-auto px-5 md:px-8 pt-28 md:pt-40 pb-20">
+    <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-8">Quiénes somos</p>
+    <p id="manifesto" class="fill-text text-[1.9rem] leading-[1.18] sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+      {words.map((w) => <span>{w} </span>)}
+    </p>
+  </div>
 
-      <!-- Text Content -->
-      <div class="relative z-10">
-        <span class="text-nordvera-gold uppercase tracking-[0.3em] text-sm font-semibold block mb-4">Quiénes somos</span>
-        <h2 class="text-4xl md:text-5xl font-secondary text-nordvera-blue mb-8 leading-tight">
-          Cuidamos cada detalle,<br/>
-          <span class="italic font-light">de principio a fin</span>
-        </h2>
-        <div class="w-16 h-1 bg-nordvera-gold mb-8"></div>
+  <!-- Qué hacemos -->
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pb-24 grid gap-px bg-nordvera-light/10 md:grid-cols-3">
+    {pillars.map((p, i) => (
+      <article class="reveal bg-nordvera-blue p-8 md:p-10" data-delay={String(i + 1)}>
+        <span class="block w-10 h-[3px] bg-nordvera-gold mb-6"></span>
+        <h3 class="text-xl md:text-2xl font-bold mb-4">{p.title}</h3>
+        <p class="text-nordvera-light/70 font-light leading-relaxed">{p.text}</p>
+      </article>
+    ))}
+  </div>
 
-        <p class="text-nordvera-blue/80 text-lg leading-relaxed mb-6 font-light">
-          En <strong class="font-primary font-medium text-nordvera-blue">NORDVERA</strong> creemos que cada proyecto merece una solución personalizada.
-        </p>
-        <p class="text-nordvera-blue/80 text-lg leading-relaxed font-light">
-          Nos especializamos en transformar viviendas y negocios con acabados de calidad, cuidando cada detalle desde el primer contacto hasta la entrega final. Un solo interlocutor, coordinación de todos los gremios y un presupuesto claro desde el principio.
+  <!-- Compromisos -->
+  <div class="bg-nordvera-light text-nordvera-blue">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-24 md:py-32 grid lg:grid-cols-[0.9fr_1.1fr] gap-14 lg:gap-20">
+      <div class="lg:sticky lg:top-32 self-start">
+        <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5 font-semibold">Nuestra forma de trabajar</p>
+        <h2 class="reveal text-4xl md:text-5xl font-extrabold leading-[1.05] tracking-tight" data-delay="1">Lo que no se ve<br/><span class="text-nordvera-gold">también se hace bien.</span></h2>
+        <p class="reveal mt-6 text-nordvera-blue/70 text-lg font-light max-w-md" data-delay="2">
+          Una reforma no se juzga solo por cómo queda el primer día. Por eso cuidamos lo que va dentro de las paredes igual que el acabado: aislamiento en los tabiques, estructuras bien ancladas y montantes a la distancia correcta. Y lo dejamos todo por escrito.
         </p>
       </div>
-
-      <!-- Image Grid -->
-      <div class="relative">
-        <!-- Decorative frame -->
-        <div class="absolute -inset-4 border border-nordvera-gold/30 rounded-sm translate-x-4 translate-y-4"></div>
-        <div class="relative aspect-[4/5] md:aspect-square lg:aspect-[4/5] overflow-hidden shadow-2xl">
-          <img
-            src="/images/about_us_working.webp"
-            loading="lazy"
-            alt="Trabajos de reforma en una vivienda"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-nordvera-blue/10 mix-blend-overlay"></div>
-        </div>
-
-        <!-- Floating badge -->
-        <div class="absolute -bottom-8 -left-8 bg-nordvera-blue p-8 shadow-xl hidden md:block">
-          <p class="text-nordvera-gold font-secondary text-3xl mb-2">Córdoba</p>
-          <p class="text-white text-sm uppercase tracking-widest">y alrededores</p>
-        </div>
-      </div>
-
+      <ol class="grid sm:grid-cols-2 gap-5">
+        {promises.map((p, i) => (
+          <li class="reveal bg-white p-8 shadow-[0_20px_50px_-30px_rgba(20,17,15,.35)] border-t-[3px] border-nordvera-gold" data-delay={String((i % 2) + 1)}>
+            <span class="inline-flex w-12 h-12 rounded-full border-2 border-nordvera-gold items-center justify-center text-xl font-extrabold text-nordvera-blue mb-6">{p.n}</span>
+            <h3 class="text-xl font-bold mb-2">{p.title}</h3>
+            <p class="text-nordvera-blue/70 font-light leading-relaxed">{p.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    // Las palabras del manifiesto se encienden según avanzas
+    const el = document.getElementById('manifesto');
+    if (!el) return;
+    const spans = [...el.querySelectorAll('span')];
+    const update = () => {
+      const r = el.getBoundingClientRect();
+      const start = innerHeight * 0.85, end = innerHeight * 0.3;
+      const p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height * 0.6)));
+      const n = Math.round(p * spans.length);
+      spans.forEach((s, i) => s.classList.toggle('on', i < n));
+    };
+    addEventListener('scroll', update, { passive: true }); update();
+  })();
+</script>

@@ -1,0 +1,11 @@
+---
+const items = ["Reformas integrales", "Baños", "Cocinas", "Pladur", "Suelos y revestimientos", "Iluminación", "Electricidad", "Carpintería", "Interiorismo", "Córdoba y provincia"];
+const row = [...items, ...items];
+---
+<div class="bg-nordvera-gold text-nordvera-blue overflow-hidden py-4 border-y border-nordvera-blue/10" aria-hidden="true">
+  <div class="marquee-track flex w-max gap-10 whitespace-nowrap">
+    {row.map((t) => (
+      <span class="flex items-center gap-10 text-sm md:text-base font-extrabold uppercase tracking-[0.2em]">{t}<span class="w-1.5 h-1.5 rounded-full bg-nordvera-blue/70"></span></span>
+    ))}
+  </div>
+</div>

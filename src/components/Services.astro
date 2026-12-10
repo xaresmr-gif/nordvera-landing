@@ -1,30 +1,40 @@
 ---
-import Carousel from './Carousel.astro';
 import { whatsapp } from '../data/site';
-
-// Fotos provisionales: se sustituirán por fotos de obras reales de NORDVERA.
 const services = [
-  { title: "Reformas integrales", text: "Renovamos la vivienda completa: distribución, instalaciones y acabados.", image: "/images/living_room.webp" },
-  { title: "Cocinas", text: "Cocinas funcionales y a medida, pensadas para cómo vives.", image: "/images/kitchen.webp" },
-  { title: "Baños", text: "Baños cómodos y fáciles de mantener, con materiales resistentes.", image: "/images/bathroom.webp" },
-  { title: "Locales comerciales", text: "Espacios que reflejan tu marca y atraen clientes.", image: "/images/service_locales.webp" },
-  { title: "Pladur", text: "Tabiques, falsos techos y muebles de obra con buen acabado.", image: "/images/service_pladur.webp" },
-  { title: "Suelos y revestimientos", text: "Pavimentos, tarimas y azulejos bien nivelados.", image: "/images/service_solados.webp" },
-  { title: "Iluminación", text: "Luz LED e indirecta para ambientes cálidos y eficientes.", image: "/images/service_iluminacion.webp" },
-  { title: "Exteriores y terrazas", text: "Patios y terrazas listos para disfrutar al aire libre.", image: "/images/service_exteriores.webp" },
-].map((s) => ({
-  ...s,
-  href: whatsapp(`Hola, me interesa información sobre: ${s.title.toLowerCase()}`),
-  cta: "Consultar",
-}));
+  { title: "Reformas integrales", text: "Renovamos la vivienda completa: nueva distribución, instalaciones, suelos, paredes y acabados. Un solo equipo y un solo presupuesto." },
+  { title: "Reformas parciales", text: "Una estancia, una zona o un arreglo concreto. También hacemos lo pequeño, con el mismo cuidado." },
+  { title: "Baños", text: "Platos y duchas de obra, hornacinas, alicatados y fontanería nueva. Baños cómodos y fáciles de limpiar." },
+  { title: "Cocinas", text: "Cocinas abiertas o cerradas, con isla o sin ella, pensadas para cómo cocinas y vives." },
+  { title: "Pladur y techos", text: "Tabiques, trasdosados y falsos techos con aislamiento, bien anclados y sin huecos." },
+  { title: "Suelos y revestimientos", text: "Tarimas, porcelánicos y azulejos colocados a nivel, con juntas que cuadran." },
+  { title: "Electricidad e iluminación", text: "Instalación nueva, luz indirecta y LED. Cada punto de luz y cada enchufe donde lo vas a necesitar." },
+  { title: "Interiorismo y locales", text: "Diseño de espacios y adaptación de locales: hostelería, oficinas, estudios y comercios." },
+];
 ---
-<section id="servicios" class="py-24 bg-nordvera-blue relative">
-  <div class="max-w-7xl mx-auto md:px-6">
-    <div class="px-6 md:px-0 mb-12 max-w-2xl">
-      <span class="text-nordvera-gold uppercase tracking-[0.3em] text-sm font-semibold">Qué hacemos</span>
-      <h2 class="text-4xl md:text-5xl font-secondary text-white mt-4 mb-4">Servicios</h2>
-      <p class="text-nordvera-light/70 font-light text-lg">Desde una reforma completa hasta un baño o la iluminación de un salón. Toca cualquier servicio para consultarnos por WhatsApp.</p>
+<section id="servicios" class="bg-nordvera-light text-nordvera-blue py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+      <div>
+        <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5 font-semibold">Qué hacemos</p>
+        <h2 class="reveal text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02]" data-delay="1">Servicios</h2>
+      </div>
+      <p class="reveal text-nordvera-blue/60 font-light max-w-sm" data-delay="2">Toca un servicio para ver qué incluye y consultarnos por WhatsApp.</p>
     </div>
-    <Carousel items={services} id="servicios" />
+
+    <div class="border-t border-nordvera-blue/15">
+      {services.map((s, i) => (
+        <details class="svc reveal group border-b border-nordvera-blue/15" name="servicios">
+          <summary class="list-none cursor-pointer flex items-center gap-5 md:gap-10 py-6 md:py-8 [&::-webkit-details-marker]:hidden">
+            <span class="text-nordvera-gold font-extrabold text-sm md:text-base w-8">{String(i + 1).padStart(2, "0")}</span>
+            <span class="flex-1 text-2xl md:text-4xl font-bold tracking-tight group-hover:translate-x-2 transition-transform">{s.title}</span>
+            <span class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-nordvera-blue/30 flex items-center justify-center text-xl transition-transform group-open:rotate-45 group-open:bg-nordvera-gold group-open:border-nordvera-gold">+</span>
+          </summary>
+          <div class="pl-13 md:pl-18 pb-8 grid md:grid-cols-[1fr_auto] gap-6 items-end">
+            <p class="text-nordvera-blue/70 text-lg font-light max-w-2xl">{s.text}</p>
+            <a href={whatsapp(`Hola, me interesa información sobre: ${s.title.toLowerCase()}`)} target="_blank" rel="noopener noreferrer" class="inline-block bg-nordvera-blue text-nordvera-light font-bold px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-nordvera-gold hover:text-nordvera-blue transition-colors">Consultar</a>
+          </div>
+        </details>
+      ))}
+    </div>
   </div>
 </section>

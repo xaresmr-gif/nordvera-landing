@@ -1,9 +1,41 @@
 @import "tailwindcss";
 @theme {
-  --color-nordvera-blue: #1A1715; /* Darker, warmer tone instead of stark blue */
-  --color-nordvera-gold: #A37F55; /* Warmer, browner gold */
-  --color-nordvera-accent: #CBA576; /* Lighter accent for buttons */
-  --color-nordvera-light: #F5EFEB; /* Warm cream */
+  --color-nordvera-blue: #14110F;   /* negro cálido de la marca (fondo oscuro) */
+  --color-nordvera-ink: #1E1A17;
+  --color-nordvera-gold: #D9A62E;   /* oro del logotipo */
+  --color-nordvera-accent: #E8B84A; /* oro claro para botones */
+  --color-nordvera-silver: #C9CACC; /* plata del logotipo */
+  --color-nordvera-red: #E2483B;    /* rojo de las etiquetas de Instagram */
+  --color-nordvera-light: #F4F1EC;  /* blanco cálido */
   --font-primary: 'Montserrat', sans-serif;
-  --font-secondary: 'Playfair Display', serif;
+  --font-secondary: 'Montserrat', sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+/* Aparición al hacer scroll */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .12s; }
+.reveal[data-delay="2"] { transition-delay: .24s; }
+.reveal[data-delay="3"] { transition-delay: .36s; }
+
+/* Texto con relleno al hacer scroll */
+.fill-text span { color: rgb(244 241 236 / .18); transition: color .4s ease; }
+.fill-text span.on { color: #F4F1EC; }
+
+/* Cinta en movimiento */
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marquee-track { animation: marquee 32s linear infinite; }
+
+@keyframes kenburns { from { transform: scale(1.12) } to { transform: scale(1) } }
+.kenburns { animation: kenburns 9s ease-out forwards; }
+
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track, .kenburns { animation: none; }
+  .fill-text span { color: #F4F1EC; }
 }

@@ -7,14 +7,11 @@ import { SITE } from '../data/site';
       
       <!-- Brand -->
       <div class="col-span-1 md:col-span-2">
-        <a href="/" class="flex items-center gap-3 mb-6">
-          <img src="/logo.webp" alt="" class="h-12 w-auto object-contain rounded-full border border-nordvera-gold/50" />
-          <div class="flex flex-col">
-            <span class="text-white font-primary font-bold text-lg tracking-[0.2em]">NORD<span class="text-nordvera-gold">VERA</span></span>
-          </div>
+        <a href="/" class="inline-block mb-6" aria-label="NORDVERA, inicio">
+          <img src="/brand/logo-full.webp" alt="NORDVERA Interiorismo &amp; Reformas" width="640" class="h-24 w-auto object-contain" loading="lazy" />
         </a>
         <p class="text-nordvera-light/70 font-light max-w-sm mb-8">
-          Reformas e interiorismo en Córdoba y alrededores. Viviendas y locales, de la idea a la entrega de llaves.
+          {SITE.slogan} Reformas e interiorismo en Córdoba y provincia, de la idea a la entrega de llaves.
         </p>
         <div class="flex gap-4">
           <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram de NORDVERA" class="w-10 h-10 rounded-full border border-nordvera-light/20 flex items-center justify-center text-nordvera-light hover:bg-nordvera-gold hover:border-nordvera-gold transition-colors">
@@ -25,11 +22,12 @@ import { SITE } from '../data/site';
 
       <!-- Links -->
       <div>
-        <h4 class="text-nordvera-gold font-secondary text-xl mb-6">Navegación</h4>
+        <h4 class="text-nordvera-gold font-bold text-sm tracking-[0.25em] uppercase mb-6">Navegación</h4>
         <ul class="space-y-4">
           <li><a href="#servicios" class="text-nordvera-light/70 hover:text-white transition-colors text-sm">Servicios</a></li>
-          <li><a href="#obras" class="text-nordvera-light/70 hover:text-white transition-colors text-sm">Obras</a></li>
+          <li><a href="#obra" class="text-nordvera-light/70 hover:text-white transition-colors text-sm">Obras</a></li>
           <li><a href="#nosotros" class="text-nordvera-light/70 hover:text-white transition-colors text-sm">Nosotros</a></li>
+          <li><a href="#reels" class="text-nordvera-light/70 hover:text-white transition-colors text-sm">Reels</a></li>
           <li><a href="#contacto" class="text-nordvera-light/70 hover:text-white transition-colors text-sm">Contacto</a></li>
           <li><a href={SITE.instagram} target="_blank" rel="noopener noreferrer" class="text-nordvera-light/70 hover:text-white transition-colors text-sm">Instagram {SITE.instagramHandle}</a></li>
         </ul>
@@ -37,7 +35,7 @@ import { SITE } from '../data/site';
 
       <!-- Contact -->
       <div>
-        <h4 class="text-nordvera-gold font-secondary text-xl mb-6">Contacto</h4>
+        <h4 class="text-nordvera-gold font-bold text-sm tracking-[0.25em] uppercase mb-6">Contacto</h4>
         <ul class="space-y-4 text-sm text-nordvera-light/70">
           <li class="flex items-start gap-3">
             <svg class="w-5 h-5 text-nordvera-gold mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>

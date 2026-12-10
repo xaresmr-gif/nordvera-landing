@@ -1,0 +1,73 @@
+---
+import { SITE, REELS } from '../data/site';
+---
+<section id="reels" class="bg-nordvera-blue text-nordvera-light py-24 md:py-32 overflow-hidden">
+  <div class="max-w-7xl mx-auto md:px-8">
+    <div class="px-5 md:px-0 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+      <div>
+        <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5">Desde nuestro Instagram</p>
+        <h2 class="reveal text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02]" data-delay="1">Consejos de obra,<br/>sin filtros</h2>
+      </div>
+      <div class="reveal flex items-center gap-3" data-delay="2">
+        <button id="reelPrev" class="hidden md:flex w-12 h-12 rounded-full border border-nordvera-gold/50 text-nordvera-gold items-center justify-center hover:bg-nordvera-gold hover:text-nordvera-blue transition-colors" aria-label="Anterior">←</button>
+        <button id="reelNext" class="hidden md:flex w-12 h-12 rounded-full border border-nordvera-gold/50 text-nordvera-gold items-center justify-center hover:bg-nordvera-gold hover:text-nordvera-blue transition-colors" aria-label="Siguiente">→</button>
+        <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" class="text-sm uppercase tracking-[0.2em] text-nordvera-light/70 hover:text-nordvera-gold border-b border-nordvera-gold pb-1 ml-2">{SITE.instagramHandle}</a>
+      </div>
+    </div>
+
+    <div id="reelTrack" class="no-scrollbar flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth px-5 md:px-0 pb-2">
+      {REELS.map((r, i) => (
+        <button type="button" data-reel={r.id} class="reel-card reveal snap-start shrink-0 w-[70%] sm:w-[42%] lg:w-[calc((100%-4.5rem)/4)] text-left group" data-delay={String((i % 3) + 1)} aria-label={`Ver reel: ${r.title}`}>
+          <div class="relative aspect-[9/16] overflow-hidden bg-black">
+            <img src={r.cover} alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <span class="absolute inset-0 flex items-center justify-center">
+              <span class="w-16 h-16 rounded-full bg-nordvera-light/90 text-nordvera-blue flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold">{r.title}</h3>
+          <p class="text-nordvera-light/60 text-sm font-light mt-1">{r.text}</p>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Ventana con el reel de Instagram -->
+  <div id="reelModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Reel de Instagram">
+    <div class="relative w-full max-w-[400px]">
+      <button id="reelClose" class="absolute -top-12 right-0 text-nordvera-light text-sm uppercase tracking-[0.2em] flex items-center gap-2" aria-label="Cerrar">Cerrar ✕</button>
+      <div class="bg-white rounded-md overflow-hidden h-[80svh] max-h-[720px]">
+        <iframe id="reelFrame" title="Reel de Instagram de NORDVERA" class="w-full h-full" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <a id="reelLink" href={SITE.instagram} target="_blank" rel="noopener noreferrer" class="block text-center mt-4 text-nordvera-gold text-sm uppercase tracking-[0.2em]">Abrir en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const track = document.getElementById('reelTrack');
+    const step = () => { const c = track.querySelectorAll('.reel-card'); return c[1] ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth; };
+    document.getElementById('reelPrev')?.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    document.getElementById('reelNext')?.addEventListener('click', () => track.scrollBy({ left: step() }));
+
+    const modal = document.getElementById('reelModal');
+    const frame = document.getElementById('reelFrame');
+    const link = document.getElementById('reelLink');
+    const open = (id) => {
+      frame.src = `https://www.instagram.com/reel/${id}/embed/`;
+      link.href = `https://www.instagram.com/reel/${id}/`;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+    const close = () => {
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      frame.src = 'about:blank'; document.body.style.overflow = '';
+    };
+    track.querySelectorAll('[data-reel]').forEach((b) => b.addEventListener('click', () => open(b.dataset.reel)));
+    document.getElementById('reelClose').addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  })();
+</script>

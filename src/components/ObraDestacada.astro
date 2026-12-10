@@ -1,0 +1,96 @@
+---
+import { whatsapp } from '../data/site';
+// Obra real publicada en Instagram. Sin nombre del cliente en la web.
+const works = [
+  "Caseta técnica nueva para ocultar los conductos de extracción: estructura, placas, malla y enlucido.",
+  "Enlucido del muro de hormigón y del castillete.",
+  "Acabado exterior en blanco, limpio y sin conductos a la vista.",
+];
+const pairs = [
+  { before: "/obras/azotea/antes-caseta.webp", after: "/obras/azotea/despues-mesa.webp", label: "Caseta técnica" },
+  { before: "/obras/azotea/antes-muro.webp", after: "/obras/azotea/despues-muro.webp", label: "Muro y castillete" },
+];
+---
+<section id="obra" class="bg-nordvera-blue text-nordvera-light py-24 md:py-32 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <!-- Comparador antes / después -->
+      <div class="reveal order-2 lg:order-1">
+        <div id="ba" class="relative aspect-[3/4] w-full max-w-xl mx-auto overflow-hidden select-none touch-pan-y cursor-ew-resize bg-black">
+          <img src="/obras/azotea/despues-pergola.webp" alt="Después: azotea con pérgola, tarima, césped y caseta blanca" class="absolute inset-0 w-full h-full object-cover" loading="lazy" draggable="false" />
+          <div id="baBefore" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0)">
+            <img src="/obras/azotea/antes-terraza.webp" alt="Antes: azotea con solería gris y estructura metálica sin cubrir" class="absolute inset-0 w-full h-full object-cover" loading="lazy" draggable="false" />
+          </div>
+          <span class="absolute top-4 left-4 bg-nordvera-red text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full">Antes</span>
+          <span class="absolute top-4 right-4 bg-nordvera-gold text-nordvera-blue text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full">Después</span>
+          <div id="baHandle" class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[3px] bg-nordvera-light">
+            <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-nordvera-light text-nordvera-blue flex items-center justify-center shadow-xl text-lg font-bold">⇆</span>
+          </div>
+          <input id="baRange" type="range" min="0" max="100" value="50" aria-label="Desliza para comparar antes y después" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" />
+        </div>
+        <p class="text-center text-nordvera-light/50 text-xs uppercase tracking-[0.3em] mt-4">Arrastra para comparar</p>
+      </div>
+
+      <div class="order-1 lg:order-2">
+        <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5">Obra real · Córdoba</p>
+        <h2 class="reveal text-4xl md:text-6xl font-extrabold leading-[1.02] tracking-tight" data-delay="1">Una azotea<br/>con vistas a la sierra</h2>
+        <p class="reveal mt-6 text-nordvera-light/70 text-lg font-light" data-delay="2">
+          Los conductos de extracción de la casa iban a la vista y el muro era de hormigón visto. El reto: esconderlo todo sin perder ni un metro de terraza.
+        </p>
+        <ul class="mt-8 space-y-4">
+          {works.map((w, i) => (
+            <li class="reveal flex gap-4" data-delay={String(i + 1)}>
+              <span class="mt-2 w-2 h-2 rounded-full bg-nordvera-gold shrink-0"></span>
+              <span class="text-nordvera-light/85">{w}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="reveal mt-6 text-sm text-nordvera-light/50 font-light" data-delay="3">El suelo, el césped y la decoración los eligió y colocó la propietaria.</p>
+        <a href={whatsapp("Hola, he visto la obra de la azotea en vuestra web y quiero información")} target="_blank" rel="noopener noreferrer" class="reveal inline-block mt-9 bg-nordvera-gold text-nordvera-blue font-bold px-8 py-4 text-sm uppercase tracking-[0.18em] hover:bg-nordvera-light transition-colors" data-delay="3">
+          Quiero algo así
+        </a>
+      </div>
+    </div>
+
+    <!-- Detalles: toca para ver el antes -->
+    <div class="mt-20 grid sm:grid-cols-2 gap-5">
+      {pairs.map((p) => (
+        <button type="button" class="flip reveal group relative aspect-[4/5] overflow-hidden bg-black text-left" aria-label={`${p.label}: toca para ver el antes`}>
+          <img src={p.after} alt={`${p.label}, después`} loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500" />
+          <img src={p.before} alt={`${p.label}, antes`} loading="lazy" class="before absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" />
+          <div class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/80 to-transparent flex items-end justify-between">
+            <span class="text-white text-xl font-bold">{p.label}</span>
+            <span class="state text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full bg-nordvera-gold text-nordvera-blue">Después · toca</span>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const range = document.getElementById('baRange');
+    const before = document.getElementById('baBefore');
+    const handle = document.getElementById('baHandle');
+    if (range) {
+      const set = (v) => { before.style.clipPath = `inset(0 ${100 - v}% 0 0)`; handle.style.left = v + '%'; };
+      range.addEventListener('input', () => set(range.value));
+      // Pequeña demostración la primera vez que aparece
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        io.disconnect();
+        let t = 0; const id = setInterval(() => { t += 1; const v = 50 + Math.sin(t / 12) * 30; set(v); range.value = v; if (t > 75) { clearInterval(id); set(50); range.value = 50; } }, 16);
+      }, { threshold: 0.5 });
+      io.observe(range);
+    }
+    document.querySelectorAll('.flip').forEach((b) => b.addEventListener('click', () => {
+      const on = b.classList.toggle('showing');
+      b.querySelector('.before').style.opacity = on ? '1' : '0';
+      const s = b.querySelector('.state');
+      s.textContent = on ? 'Antes · toca' : 'Después · toca';
+      s.classList.toggle('bg-nordvera-red', on); s.classList.toggle('text-white', on);
+      s.classList.toggle('bg-nordvera-gold', !on); s.classList.toggle('text-nordvera-blue', !on);
+    }));
+  })();
+</script>
