@@ -34,12 +34,14 @@ const links = [
     </div>
 
     <button id="menuBtn" class="lg:hidden text-nordvera-gold p-2 -mr-2" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-      <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="1.6" d="M4 7h16M4 12h16M4 17h10" /></svg>
+      <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path id="menuIcon" stroke-linecap="round" stroke-width="1.6" d="M4 7h16M4 12h16M4 17h10" /></svg>
     </button>
   </div>
 
-  <nav id="mobileMenu" class="lg:hidden hidden fixed inset-0 top-20 bg-nordvera-blue/98 backdrop-blur" aria-label="Menú móvil">
-    <div class="px-6 pt-10 flex flex-col gap-7">
+</header>
+
+  <nav id="mobileMenu" class="lg:hidden hidden fixed inset-0 z-40 bg-nordvera-blue overflow-y-auto overscroll-contain" aria-label="Menú móvil">
+    <div class="px-6 pt-28 pb-12 flex flex-col gap-7">
       {links.map((l) => (
         <a href={l.href} class="mobile-link text-nordvera-light text-3xl font-extrabold uppercase tracking-wide">{l.label}</a>
       ))}
@@ -47,7 +49,6 @@ const links = [
       <a href={whatsapp()} target="_blank" rel="noopener noreferrer" class="mt-4 text-center bg-nordvera-gold text-nordvera-blue font-bold px-6 py-4 text-sm uppercase tracking-[0.18em]">Pedir presupuesto</a>
     </div>
   </nav>
-</header>
 
 <script is:inline>
   (function () {
@@ -70,8 +71,13 @@ const links = [
       btn.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
       header.style.backgroundColor = open ? '#14110F' : '';
+      document.documentElement.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      document.getElementById('menuIcon').setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h10');
     };
     btn.addEventListener('click', () => toggle(menu.classList.contains('hidden')));
-    menu.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', () => toggle(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.classList.contains('hidden')) toggle(false); });
+    addEventListener('resize', () => { if (innerWidth >= 1024) toggle(false); });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggle(false)));
   })();
 </script>

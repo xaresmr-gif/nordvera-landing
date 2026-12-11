@@ -11,7 +11,7 @@
   --font-secondary: 'Montserrat', sans-serif;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
 /* Aparición al hacer scroll */
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
@@ -39,3 +39,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   .marquee-track, .kenburns { animation: none; }
   .fill-text span { color: #F4F1EC; }
 }
+
+/* Con el menú móvil abierto se oculta el botón flotante de WhatsApp */
+.menu-open #waFloat { display: none; }
