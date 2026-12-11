@@ -1,0 +1,109 @@
+---
+// Apartado «Diseño e interiorismo»: proceso, caso real de propuesta (sin nombre del cliente) y condiciones.
+// Las condiciones de precio están pendientes de aprobación: no se muestran importes.
+import { whatsapp } from '../data/site';
+
+const pasos = [
+  { n: "01", t: "Medimos y escuchamos", d: "Visitamos la vivienda, tomamos medidas y vemos cómo vives en ella." },
+  { n: "02", t: "Diseñamos la propuesta", d: "Distribución, materiales, colores e iluminación, con imágenes realistas de cada estancia." },
+  { n: "03", t: "La recorres en 3D", d: "Un recorrido virtual que puedes abrir en el móvil y pasear por tu casa antes de mover un ladrillo." },
+  { n: "04", t: "Presupuesto cerrado", d: "Con el diseño decidido, el presupuesto sale desglosado y sin sorpresas." },
+];
+
+const imgs = [
+  { src: "/disenos/apartamento-centro/salon.webp", t: "Salón y cocina" },
+  { src: "/disenos/apartamento-centro/cocina.webp", t: "Cocina lineal" },
+  { src: "/disenos/apartamento-centro/dormitorio.webp", t: "Dormitorio" },
+  { src: "/disenos/apartamento-centro/bano.webp", t: "Baño" },
+];
+const tour = "/recorridos/visor.html?f=apartamento-centro&embed=1";
+---
+<section id="diseno" class="bg-nordvera-light text-nordvera-blue py-24 md:py-32 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-20 items-end mb-14">
+      <div>
+        <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5 font-semibold">Diseño e interiorismo</p>
+        <h2 class="reveal text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02]" data-delay="1">Ve tu casa<br/><span class="text-nordvera-gold">antes de la obra</span></h2>
+      </div>
+      <p class="reveal text-nordvera-blue/70 text-lg font-light max-w-lg" data-delay="2">
+        Diseñamos cada espacio pensando en cómo lo vas a usar. Te lo enseñamos con imágenes realistas y un recorrido en 3D, para que decidas con seguridad antes de empezar.
+      </p>
+    </div>
+
+    <!-- Proceso -->
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-nordvera-blue/10 mb-20">
+      {pasos.map((p, i) => (
+        <li class="reveal bg-nordvera-light p-7 md:p-8" data-delay={String(i + 1)}>
+          <span class="text-nordvera-gold font-extrabold text-sm">{p.n}</span>
+          <h3 class="text-xl font-bold mt-3 mb-2">{p.t}</h3>
+          <p class="text-nordvera-blue/65 font-light leading-relaxed">{p.d}</p>
+        </li>
+      ))}
+    </ol>
+
+    <!-- Caso: propuesta de diseño -->
+    <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center">
+      <div class="order-2 lg:order-1">
+        <p class="reveal text-[11px] tracking-[0.3em] uppercase text-nordvera-blue/50 mb-3">Propuesta de diseño</p>
+        <h3 class="reveal text-3xl md:text-4xl font-extrabold tracking-tight mb-5" data-delay="1">Apartamento · Centro de Córdoba</h3>
+        <p class="reveal text-nordvera-blue/70 text-lg font-light mb-6" data-delay="2">
+          Un estudio alargado de 7 metros convertido en vivienda completa: cocina lineal, salón, dormitorio y un baño nuevo, aprovechando cada hueco con muebles a medida.
+        </p>
+        <ul class="reveal space-y-2 text-nordvera-blue/75 mb-8" data-delay="2">
+          <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-nordvera-gold shrink-0"></span>Cajoneras a medida en los huecos de las ventanas</li>
+          <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-nordvera-gold shrink-0"></span>Mesa abatible para ganar espacio en el salón</li>
+          <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-nordvera-gold shrink-0"></span>Baño con ducha de 120 cm y mampara negra</li>
+        </ul>
+        <div class="reveal flex flex-wrap gap-3" data-delay="3">
+          <button type="button" id="tourOpen" class="inline-flex items-center gap-3 bg-nordvera-blue text-nordvera-light font-bold px-7 py-4 text-xs uppercase tracking-[0.18em] hover:bg-nordvera-gold hover:text-nordvera-blue transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+            Recorrer en 3D
+          </button>
+          <a href={whatsapp("Hola, me interesa un diseño con recorrido 3D para mi vivienda")} target="_blank" rel="noopener noreferrer" class="inline-flex items-center border border-nordvera-blue/25 font-bold px-7 py-4 text-xs uppercase tracking-[0.18em] hover:border-nordvera-gold hover:text-nordvera-gold transition-colors">Quiero mi diseño</a>
+        </div>
+        <p class="text-xs text-nordvera-blue/45 mt-5">Imágenes de la propuesta de diseño, no de la obra terminada.</p>
+      </div>
+
+      <div class="order-1 lg:order-2 grid grid-cols-2 gap-3 md:gap-4">
+        {imgs.map((im, i) => (
+          <figure class={`reveal relative overflow-hidden rounded-2xl group ${i % 2 === 1 ? "mt-8 md:mt-12" : ""}`} data-delay={String(i + 1)}>
+            <img src={im.src} alt={`Propuesta de diseño: ${im.t}`} loading="lazy" class="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-105" />
+            <figcaption class="absolute left-3 bottom-3 bg-nordvera-blue/80 text-nordvera-light text-[11px] font-semibold tracking-wide px-3 py-1.5 rounded-full">{im.t}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <!-- Condiciones (sin importes hasta que se aprueben) -->
+    <div class="mt-20 grid md:grid-cols-2 gap-5">
+      <div class="reveal rounded-2xl bg-white p-8 md:p-10 border-t-[3px] border-nordvera-gold shadow-[0_20px_50px_-30px_rgba(20,17,15,.35)]">
+        <p class="text-nordvera-gold text-xs tracking-[0.3em] uppercase font-semibold mb-3">Presupuesto</p>
+        <h3 class="text-2xl font-extrabold mb-3">Sin compromiso</h3>
+        <p class="text-nordvera-blue/70 font-light leading-relaxed">Vamos a ver tu vivienda y te damos un presupuesto desglosado sin coste. En obras de gran tamaño que necesitan un estudio técnico previo, te lo indicamos antes de empezar.</p>
+      </div>
+      <div class="reveal rounded-2xl bg-nordvera-blue text-nordvera-light p-8 md:p-10 border-t-[3px] border-nordvera-gold" data-delay="1">
+        <p class="text-nordvera-gold text-xs tracking-[0.3em] uppercase font-semibold mb-3">Diseño y recorrido 3D</p>
+        <h3 class="text-2xl font-extrabold mb-3">Un servicio aparte</h3>
+        <p class="text-nordvera-light/70 font-light leading-relaxed">El proyecto de diseño, las imágenes realistas y el recorrido virtual tienen un precio que te damos cerrado antes de empezar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Recorrido 3D a pantalla completa -->
+<div id="tourModal" class="fixed inset-0 z-[110] hidden bg-nordvera-blue" role="dialog" aria-modal="true" aria-label="Recorrido 3D">
+  <iframe id="tourFrame" title="Recorrido 3D del apartamento" class="absolute inset-0 w-full h-full border-0" allow="fullscreen"></iframe>
+  <button type="button" id="tourClose" class="absolute top-3 right-3 z-10 w-11 h-11 rounded-full bg-nordvera-blue text-nordvera-gold flex items-center justify-center shadow-xl" aria-label="Cerrar recorrido">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+
+<script define:vars={{ tour }}>
+  const modal = document.getElementById('tourModal');
+  const frame = document.getElementById('tourFrame');
+  const open = () => { frame.src = tour; modal.classList.remove('hidden'); document.body.style.overflow = 'hidden'; document.documentElement.classList.add('menu-open'); };
+  const close = () => { modal.classList.add('hidden'); frame.src = 'about:blank'; document.body.style.overflow = ''; document.documentElement.classList.remove('menu-open'); };
+  document.getElementById('tourOpen').addEventListener('click', open);
+  document.getElementById('tourClose').addEventListener('click', close);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+</script>
