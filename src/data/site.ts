@@ -14,7 +14,7 @@ export const SITE = {
   slogan: "Transformamos espacios. Creamos hogares.",
   // Enlace corto para dejar reseña (Perfil de Empresa en Google > «Pedir reseñas»).
   // Mientras esté vacío, el botón de reseñas no aparece en la web publicada.
-  googleReview: "",
+  googleReview: "https://g.page/r/Cf8gi0oECneFEBM/review",
 };
 
 export const whatsapp = (text = "Hola, quiero pedir presupuesto para una reforma") =>
