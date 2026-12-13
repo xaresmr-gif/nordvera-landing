@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ObrasMas from '../../components/ObrasMas.astro';
+import Process from '../../components/Process.astro';
+import Faq from '../../components/Faq.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import { SERVICES, SITE, faqSchema } from '../../data/site';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const name = s.seo ?? s.title;
+const others = SERVICES.filter((o) => o.slug !== s.slug);
+const service = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `${name} en Córdoba`,
+  description: s.text,
+  areaServed: [{ "@type": "City", name: "Córdoba" }, { "@type": "AdministrativeArea", name: "Provincia de Córdoba" }],
+  provider: { "@type": "HomeAndConstructionBusiness", name: SITE.name, url: SITE.url, telephone: SITE.phoneIntl },
+};
+---
+<Layout title={`${name} en Córdoba | NORDVERA`} description={`${s.text} ${name} en Córdoba y provincia con presupuesto desglosado y sin compromiso.`} schema={[service, faqSchema]}>
+  <Header />
+  <main>
+    <PageIntro
+      kicker="Servicios · Córdoba y provincia"
+      title={`${name} en Córdoba`}
+      text={s.text}
+      crumbs={[{ label: 'Servicios', href: '/#servicios' }, { label: s.title }]}
+      ctaText={`Hola, me interesa información sobre: ${s.title.toLowerCase()}`}
+      image="/obras/patio/resultado-salon.webp"
+    />
+    <ObrasMas />
+    <Process />
+    <Faq />
+    <section class="bg-nordvera-light text-nordvera-blue pb-24">
+      <div class="max-w-5xl mx-auto px-5 md:px-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-6">Otros servicios</h2>
+        <ul class="flex flex-wrap gap-3">
+          {others.map((o) => (
+            <li><a href={`/servicios/${o.slug}`} class="inline-block border border-nordvera-blue/25 px-5 py-3 text-sm font-semibold hover:border-nordvera-gold hover:text-nordvera-gold transition-colors">{o.seo ?? o.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

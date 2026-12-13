@@ -1,0 +1,21 @@
+---
+import { FAQS } from '../data/site';
+const { dark = false } = Astro.props;
+---
+<section id="preguntas" class:list={["py-24 md:py-32", dark ? "bg-nordvera-ink text-nordvera-light" : "bg-nordvera-light text-nordvera-blue"]}>
+  <div class="max-w-5xl mx-auto px-5 md:px-8">
+    <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5 font-semibold">Preguntas frecuentes</p>
+    <h2 class="reveal text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] mb-14" data-delay="1">Lo que siempre<br/>nos preguntan</h2>
+    <div class:list={["border-t", dark ? "border-white/15" : "border-nordvera-blue/15"]}>
+      {FAQS.map((f) => (
+        <details class:list={["reveal group border-b", dark ? "border-white/15" : "border-nordvera-blue/15"]} name="faq">
+          <summary class="list-none cursor-pointer flex items-center gap-6 py-6 [&::-webkit-details-marker]:hidden">
+            <span class="flex-1 text-lg md:text-2xl font-bold tracking-tight">{f.q}</span>
+            <span class:list={["w-10 h-10 shrink-0 rounded-full border flex items-center justify-center text-xl transition-transform group-open:rotate-45 group-open:bg-nordvera-gold group-open:border-nordvera-gold group-open:text-nordvera-blue", dark ? "border-white/30" : "border-nordvera-blue/30"]}>+</span>
+          </summary>
+          <p class:list={["pb-7 pr-14 text-lg font-light leading-relaxed max-w-3xl", dark ? "text-nordvera-light/75" : "text-nordvera-blue/70"]}>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

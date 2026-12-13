@@ -1,5 +1,8 @@
 ---
+const { standalone = false } = Astro.props;
+const Heading = standalone ? 'h1' : 'h2';
 import { whatsapp } from '../data/site';
+import ObraLinks from './ObraLinks.astro';
 // Obra real publicada en Instagram. Sin nombre del cliente en la web.
 const works = [
   "Caseta técnica nueva para ocultar los conductos de extracción: estructura, placas, malla y enlucido.",
@@ -11,7 +14,7 @@ const pairs = [
   { before: "/obras/azotea/antes-muro.webp", after: "/obras/azotea/despues-muro.webp", label: "Muro y castillete" },
 ];
 ---
-<section id="obra" class="bg-nordvera-blue text-nordvera-light py-24 md:py-32 overflow-hidden">
+<section id="obra" class:list={[standalone && "pt-36! md:pt-44!", "bg-nordvera-blue text-nordvera-light py-24 md:py-32 overflow-hidden"]}>
   <div class="max-w-7xl mx-auto px-5 md:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
       <!-- Comparador antes / después -->
@@ -33,7 +36,7 @@ const pairs = [
 
       <div class="order-1 lg:order-2">
         <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5">Obra real · Córdoba</p>
-        <h2 class="reveal text-4xl md:text-6xl font-extrabold leading-[1.02] tracking-tight" data-delay="1">Una azotea<br/>con vistas a la sierra</h2>
+        <Heading class="reveal text-4xl md:text-6xl font-extrabold leading-[1.02] tracking-tight" data-delay="1">Una azotea<br/>con vistas a la sierra</Heading>
         <p class="reveal mt-6 text-nordvera-light/70 text-lg font-light" data-delay="2">
           Los conductos de extracción de la casa iban a la vista y el muro era de hormigón visto. El reto: esconderlo todo sin perder ni un metro de terraza.
         </p>
@@ -49,6 +52,7 @@ const pairs = [
         <a href={whatsapp("Hola, he visto la obra de la azotea en vuestra web y quiero información")} target="_blank" rel="noopener noreferrer" class="reveal inline-block mt-9 bg-nordvera-gold text-nordvera-blue font-bold px-8 py-4 text-sm uppercase tracking-[0.18em] hover:bg-nordvera-light transition-colors" data-delay="3">
           Quiero algo así
         </a>
+        <div><ObraLinks slug="azotea-con-vistas-a-la-sierra" standalone={standalone} /></div>
       </div>
     </div>
 

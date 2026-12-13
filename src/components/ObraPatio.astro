@@ -1,4 +1,7 @@
 ---
+import ObraLinks from './ObraLinks.astro';
+const { standalone = false } = Astro.props;
+const Heading = standalone ? 'h1' : 'h2';
 // Segunda obra real: patio interior convertido en parte del salón con lucernario.
 // Sin nombre del cliente (regla de la web).
 const fases = [
@@ -15,12 +18,12 @@ const galeria = [
   { img: "/obras/patio/resultado-terraza.webp", alt: "Salón abierto a la terraza" },
 ];
 ---
-<section id="obra-patio" class="bg-nordvera-ink text-nordvera-light py-24 md:py-32">
+<section id="obra-patio" class:list={[standalone && "pt-36! md:pt-44!", "bg-nordvera-ink text-nordvera-light py-24 md:py-32"]}>
   <div class="max-w-7xl mx-auto px-5 md:px-8">
     <div class="flex flex-col lg:grid lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-20 lg:items-center">
       <div class="order-2 lg:order-1">
         <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5">Obra real · Córdoba</p>
-        <h2 class="reveal text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] mb-6" data-delay="1">Del patio olvidado<br/><span class="text-nordvera-gold">al comedor con más luz</span></h2>
+        <Heading class="reveal text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] mb-6" data-delay="1">Del patio olvidado<br/><span class="text-nordvera-gold">al comedor con más luz</span></Heading>
         <p class="reveal text-nordvera-light/70 text-lg font-light mb-10 max-w-lg" data-delay="2">
           Convertimos un patio interior en el comedor de la casa, bajo un lucernario que llena de luz toda la planta. Recorre la obra fase a fase.
         </p>
@@ -45,6 +48,7 @@ const galeria = [
             </li>
           ))}
         </ol>
+        <ObraLinks slug="patio-convertido-en-comedor-con-lucernario" standalone={standalone} />
       </div>
 
       <div class="order-1 lg:order-2 sticky top-[72px] z-10 bg-nordvera-ink pb-2 lg:static lg:pb-0">

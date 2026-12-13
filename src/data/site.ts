@@ -17,6 +17,44 @@ export const SITE = {
 export const whatsapp = (text = "Hola, quiero pedir presupuesto para una reforma") =>
   `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
+// Servicios: acordeón de la portada y una página propia por servicio (/servicios/<slug>).
+export const SERVICES = [
+  { slug: "reformas-integrales-cordoba", title: "Reformas integrales", text: "Renovamos la vivienda completa: nueva distribución, instalaciones, suelos, paredes y acabados. Un solo equipo y un solo presupuesto." },
+  { slug: "reformas-parciales-cordoba", title: "Reformas parciales", text: "Una estancia, una zona o un arreglo concreto. También hacemos lo pequeño, con el mismo cuidado." },
+  { slug: "reformas-de-banos-cordoba", title: "Baños", seo: "Reformas de baños", text: "Platos y duchas de obra, hornacinas, alicatados y fontanería nueva. Baños cómodos y fáciles de limpiar." },
+  { slug: "reformas-de-cocinas-cordoba", title: "Cocinas", seo: "Reformas de cocinas", text: "Cocinas abiertas o cerradas, con isla o sin ella, pensadas para cómo cocinas y vives." },
+  { slug: "pladur-y-techos-cordoba", title: "Pladur y techos", text: "Tabiques, trasdosados y falsos techos con aislamiento, bien anclados y sin huecos." },
+  { slug: "suelos-y-revestimientos-cordoba", title: "Suelos y revestimientos", text: "Tarimas, porcelánicos y azulejos colocados a nivel, con juntas que cuadran." },
+  { slug: "electricidad-e-iluminacion-cordoba", title: "Electricidad e iluminación", text: "Instalación nueva, luz indirecta y LED. Cada punto de luz y cada enchufe donde lo vas a necesitar." },
+  { slug: "interiorismo-y-locales-cordoba", title: "Interiorismo y locales", text: "Diseño de espacios y adaptación de locales: hostelería, oficinas, estudios y comercios." },
+];
+
+// Obras reales con página propia (/obras/<slug>). Nunca nombres de clientes.
+export const OBRAS = [
+  { slug: "azotea-con-vistas-a-la-sierra", title: "Una azotea con vistas a la sierra", short: "Azotea con vistas a la sierra", summary: "Caseta técnica para esconder los conductos de extracción y enlucido del muro y del castillete.", cover: "/obras/azotea/despues-pergola.webp", og: "/og/obra-azotea.jpg" },
+  { slug: "patio-convertido-en-comedor-con-lucernario", title: "Del patio olvidado al comedor con más luz", short: "Patio convertido en comedor con lucernario", summary: "Un patio interior unido al salón y cubierto con un lucernario de vidrio sobre vigas.", cover: "/obras/patio/resultado-comedor.webp", og: "/og/obra-patio.jpg" },
+];
+
+// Preguntas frecuentes. Solo respuestas reales, confirmadas por NORDVERA.
+export const FAQS = [
+  { q: "¿Cuánto cuesta el presupuesto?", a: "Nada. Vamos a ver tu vivienda y te damos un presupuesto desglosado, gratis, para todo lo que hacemos con nuestro equipo. Solo si tu obra necesita un técnico o una empresa externa (arquitecto, ingeniero, estudio de estructura…), te decimos antes lo que cuesta ese informe y tú decides." },
+  { q: "¿Qué pone en el presupuesto?", a: "Materiales y mano de obra por separado, cada material con su marca y modelo, y qué incluye y qué no. Nada de «similar» ni «a elegir»." },
+  { q: "¿Cómo se pagan las obras?", a: "Por fases. Antes de empezar firmamos el calendario de obra y los pagos ligados a cada fase terminada, para que sepas qué se hace, cuándo y cuánto cuesta." },
+  { q: "¿Puedo ver cómo quedará antes de empezar?", a: "Sí. Con el servicio de diseño te enseñamos imágenes realistas y un recorrido virtual en 3D de tu casa. Cuesta 150 € hasta 90 m², 250 € de 90 a 130 m² y a medida en viviendas más grandes. Si haces la obra con nosotros, te lo descontamos del presupuesto." },
+  { q: "¿Quién se encarga de la obra?", a: "Somos una empresa familiar, padre e hijo. Tendrás un único interlocutor de principio a fin y nosotros coordinamos a todos los oficios: albañilería, pladur, fontanería, electricidad, iluminación, suelos, revestimientos y carpintería." },
+  { q: "¿Hacéis obras pequeñas?", a: "Sí. Además de reformas integrales hacemos reformas parciales: una estancia, una zona o un arreglo concreto, con el mismo cuidado." },
+  { q: "¿En qué zona trabajáis?", a: "En Córdoba capital y provincia." },
+];
+
+export const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
+export const shareWhatsapp = (text: string, path: string) =>
+  `https://wa.me/?text=${encodeURIComponent(`${text} ${new URL(path, SITE.url)}`)}`;
+
 // Reels puestos a mano (portada en /public/reels). Si un reel del feed automático
 // tiene aquí el mismo id, se usan este título, texto y portada.
 const MANUAL_REELS: Reel[] = [

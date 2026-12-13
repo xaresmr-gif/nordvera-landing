@@ -6,10 +6,13 @@ import { SITE } from '../data/site';
 const {
   title = "NORDVERA | Reformas e interiorismo en Córdoba",
   description = "Reformas integrales y parciales, baños, cocinas, pladur, iluminación e interiorismo en Córdoba y provincia. Presupuesto desglosado y sin compromiso.",
+  image = '/og-nordvera.jpg',
+  imageAlt = "NORDVERA · Transformamos espacios. Creamos hogares.",
+  schema = [],
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
-const ogImage = new URL('/og-nordvera.jpg', SITE.url).toString();
+const ogImage = new URL(image, SITE.url).toString();
 
 const localBusiness = {
   "@context": "https://schema.org",
@@ -50,10 +53,15 @@ const localBusiness = {
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content="NORDVERA · Transformamos espacios. Creamos hogares." />
+		<meta property="og:image:alt" content={imageAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 
 		<script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+		{schema.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+
+		<!-- Analítica de Vercel: cuenta visitas sin cookies ni datos personales -->
+		<script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+		<script defer src="/_vercel/insights/script.js"></script>
 
 		<link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 		<link href="/fonts/montserrat.css" rel="stylesheet">

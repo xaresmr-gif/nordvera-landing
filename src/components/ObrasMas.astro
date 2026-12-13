@@ -1,0 +1,26 @@
+---
+// Tarjetas que enlazan a la página de cada obra real.
+import { OBRAS } from '../data/site';
+const { except = '', title = 'Nuestras obras' } = Astro.props;
+const list = OBRAS.filter((o) => o.slug !== except);
+---
+{list.length > 0 && (
+<section class="bg-nordvera-blue text-nordvera-light py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5">Obra real · Córdoba</p>
+    <h2 class="reveal text-3xl md:text-5xl font-extrabold tracking-tight mb-12" data-delay="1">{title}</h2>
+    <div class="grid sm:grid-cols-2 gap-6">
+      {list.map((o) => (
+        <a href={`/obras/${o.slug}`} class="reveal group block">
+          <div class="relative aspect-[4/3] overflow-hidden bg-black">
+            <img src={o.cover} alt={o.short} loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+          <h3 class="mt-5 text-xl md:text-2xl font-bold group-hover:text-nordvera-gold transition-colors">{o.short}</h3>
+          <p class="text-nordvera-light/60 font-light mt-2">{o.summary}</p>
+          <span class="inline-block mt-4 text-nordvera-gold text-xs uppercase tracking-[0.25em] border-b border-nordvera-gold pb-1">Ver la obra</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+)}

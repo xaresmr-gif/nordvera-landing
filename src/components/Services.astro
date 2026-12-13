@@ -1,15 +1,6 @@
 ---
-import { whatsapp } from '../data/site';
-const services = [
-  { title: "Reformas integrales", text: "Renovamos la vivienda completa: nueva distribución, instalaciones, suelos, paredes y acabados. Un solo equipo y un solo presupuesto." },
-  { title: "Reformas parciales", text: "Una estancia, una zona o un arreglo concreto. También hacemos lo pequeño, con el mismo cuidado." },
-  { title: "Baños", text: "Platos y duchas de obra, hornacinas, alicatados y fontanería nueva. Baños cómodos y fáciles de limpiar." },
-  { title: "Cocinas", text: "Cocinas abiertas o cerradas, con isla o sin ella, pensadas para cómo cocinas y vives." },
-  { title: "Pladur y techos", text: "Tabiques, trasdosados y falsos techos con aislamiento, bien anclados y sin huecos." },
-  { title: "Suelos y revestimientos", text: "Tarimas, porcelánicos y azulejos colocados a nivel, con juntas que cuadran." },
-  { title: "Electricidad e iluminación", text: "Instalación nueva, luz indirecta y LED. Cada punto de luz y cada enchufe donde lo vas a necesitar." },
-  { title: "Interiorismo y locales", text: "Diseño de espacios y adaptación de locales: hostelería, oficinas, estudios y comercios." },
-];
+import { whatsapp, SERVICES } from '../data/site';
+const services = SERVICES;
 ---
 <section id="servicios" class="bg-nordvera-light text-nordvera-blue py-24 md:py-32">
   <div class="max-w-7xl mx-auto px-5 md:px-8">
@@ -31,7 +22,10 @@ const services = [
           </summary>
           <div class="pl-13 md:pl-18 pb-8 grid md:grid-cols-[1fr_auto] gap-6 items-end">
             <p class="text-nordvera-blue/70 text-lg font-light max-w-2xl">{s.text}</p>
+            <div class="flex flex-wrap gap-3">
+            <a href={`/servicios/${s.slug}`} class="inline-block border border-nordvera-blue/30 text-nordvera-blue font-bold px-6 py-3 text-xs uppercase tracking-[0.18em] hover:border-nordvera-gold hover:text-nordvera-gold transition-colors">Ver más</a>
             <a href={whatsapp(`Hola, me interesa información sobre: ${s.title.toLowerCase()}`)} target="_blank" rel="noopener noreferrer" class="inline-block bg-nordvera-blue text-nordvera-light font-bold px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-nordvera-gold hover:text-nordvera-blue transition-colors">Consultar</a>
+            </div>
           </div>
         </details>
       ))}

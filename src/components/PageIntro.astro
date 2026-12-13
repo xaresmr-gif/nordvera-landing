@@ -1,0 +1,26 @@
+---
+// Cabecera de las páginas interiores (obras y servicios).
+import { whatsapp } from '../data/site';
+const { kicker, title, text, crumbs = [], cta = 'Pide tu presupuesto', ctaText, image } = Astro.props;
+---
+<section class="relative bg-nordvera-blue text-nordvera-light pt-36 md:pt-44 pb-16 md:pb-24 overflow-hidden">
+  {image && (
+    <>
+      <img src={image} alt="" class="absolute inset-0 w-full h-full object-cover opacity-35" fetchpriority="high" />
+      <div class="absolute inset-0 bg-gradient-to-t from-nordvera-blue via-nordvera-blue/70 to-nordvera-blue/30"></div>
+    </>
+  )}
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8">
+    <nav aria-label="Estás en" class="text-xs uppercase tracking-[0.2em] text-nordvera-light/50 mb-8">
+      <a href="/" class="hover:text-nordvera-gold">Inicio</a>
+      {crumbs.map((c) => (<><span class="mx-2">/</span>{c.href ? <a href={c.href} class="hover:text-nordvera-gold">{c.label}</a> : <span class="text-nordvera-light/80">{c.label}</span>}</>))}
+    </nav>
+    <p class="text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5">{kicker}</p>
+    <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight leading-[1.02] max-w-4xl">{title}</h1>
+    {text && <p class="mt-6 text-nordvera-light/75 text-lg md:text-xl font-light max-w-2xl">{text}</p>}
+    <div class="mt-9 flex flex-wrap gap-4">
+      <a href={whatsapp(ctaText)} target="_blank" rel="noopener noreferrer" class="inline-block bg-nordvera-gold text-nordvera-blue font-bold px-8 py-4 text-sm uppercase tracking-[0.18em] hover:bg-nordvera-light transition-colors">{cta}</a>
+      <slot />
+    </div>
+  </div>
+</section>
