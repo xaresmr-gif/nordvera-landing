@@ -17,8 +17,9 @@ export const SITE = {
 export const whatsapp = (text = "Hola, quiero pedir presupuesto para una reforma") =>
   `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
-// Reels publicados en @nordvera.home (portada en /public/reels)
-export const REELS = [
+// Reels puestos a mano (portada en /public/reels). Si un reel del feed automático
+// tiene aquí el mismo id, se usan este título, texto y portada.
+const MANUAL_REELS: Reel[] = [
   { id: "DgvEfBuofuI", title: "Lo que esconde tu pladur", text: "5 chapuzas reales que encontramos al abrir tabiques.", cover: "/reels/pladur.webp" },
   { id: "DgnV98ZBd1K", title: "No firmes un presupuesto sin esto", text: "Las 4 cosas que tiene que poner por escrito.", cover: "/reels/presupuesto.webp" },
   { id: "DgiMa8cqNx1", title: "¿Tu reforma está mal hecha?", text: "5 señales para revisar tu casa mientras lo ves.", cover: "/reels/senales.webp" },
@@ -26,3 +27,21 @@ export const REELS = [
   { id: "Dgp66OVOzRc", title: "Esa mancha no viene de fuera", text: "3 pasos contra el moho por condensación.", cover: "/reels/moho.webp" },
   { id: "Dgkxl38BRjf", title: "Te has acostumbrado a esto", text: "Lo que ves cada día y te quita comodidad.", cover: "/reels/acostumbrado.webp" },
 ];
+
+type Reel = { id: string; title: string; text: string; cover: string | null; date?: string };
+
+// Reels nuevos que trae scripts/fetch-reels.mjs desde Instagram en cada construcción.
+const generated = import.meta.glob<Reel[]>('./reels-auto.json', { eager: true, import: 'default' });
+const AUTO_REELS: Reel[] = Object.values(generated)[0] ?? [];
+
+const manualById = new Map(MANUAL_REELS.map((r) => [r.id, r]));
+const autoIds = new Set(AUTO_REELS.map((r) => r.id));
+
+// Primero los más recientes del feed; detrás, los manuales que no estén ya. Máximo 8.
+export const REELS: Reel[] = [
+  ...AUTO_REELS.map((r) => {
+    const m = manualById.get(r.id);
+    return m ? { ...r, ...m } : r;
+  }),
+  ...MANUAL_REELS.filter((r) => !autoIds.has(r.id)),
+].slice(0, 8);

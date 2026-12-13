@@ -1,0 +1,26 @@
+# Reconstruye la web dos veces al día para que aparezcan los reels nuevos de
+# Instagram. Llama al «Deploy Hook» de Vercel, guardado como secreto del
+# repositorio con el nombre VERCEL_DEPLOY_HOOK (Settings > Secrets > Actions).
+name: Actualizar reels de Instagram
+
+on:
+  schedule:
+    # Horas en UTC: 07:15 y 20:15 en Madrid (invierno), 08:15 y 21:15 (verano).
+    - cron: "15 6 * * *"
+    - cron: "15 19 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pedir a Vercel una nueva publicación
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Falta el secreto VERCEL_DEPLOY_HOOK; no se hace nada."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Vercel está reconstruyendo la web."

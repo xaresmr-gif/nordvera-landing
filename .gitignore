@@ -29,3 +29,7 @@ pnpm-debug.log*
 
 # debug logs from opencode gemini auth
 gemini-debug-*.log
+
+# reels traídos de Instagram al construir (scripts/fetch-reels.mjs)
+src/data/reels-auto.json
+public/reels/auto/

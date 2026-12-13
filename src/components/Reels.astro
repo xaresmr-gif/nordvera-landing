@@ -19,7 +19,9 @@ import { SITE, REELS } from '../data/site';
       {REELS.map((r, i) => (
         <button type="button" data-reel={r.id} class="reel-card reveal snap-start shrink-0 w-[70%] sm:w-[42%] lg:w-[calc((100%-4.5rem)/4)] text-left group" data-delay={String((i % 3) + 1)} aria-label={`Ver reel: ${r.title}`}>
           <div class="relative aspect-[9/16] overflow-hidden bg-black">
-            <img src={r.cover} alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            {r.cover
+              ? <img src={r.cover} alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              : <img src="/brand/monograma.webp" alt="" loading="lazy" class="w-full h-full object-contain p-16 opacity-60" />}
             <span class="absolute inset-0 flex items-center justify-center">
               <span class="w-16 h-16 rounded-full bg-nordvera-light/90 text-nordvera-blue flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
                 <svg class="w-6 h-6 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
