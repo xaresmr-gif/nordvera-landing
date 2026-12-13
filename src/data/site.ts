@@ -12,6 +12,9 @@ export const SITE = {
   instagramHandle: "@nordvera.home",
   area: "Córdoba y provincia",
   slogan: "Transformamos espacios. Creamos hogares.",
+  // Enlace corto para dejar reseña (Perfil de Empresa en Google > «Pedir reseñas»).
+  // Mientras esté vacío, el botón de reseñas no aparece en la web publicada.
+  googleReview: "",
 };
 
 export const whatsapp = (text = "Hola, quiero pedir presupuesto para una reforma") =>

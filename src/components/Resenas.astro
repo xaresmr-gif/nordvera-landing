@@ -1,0 +1,21 @@
+---
+// Botón para que los clientes dejen su reseña en Google.
+// Solo aparece si SITE.googleReview tiene el enlace (en las vistas previas se enseña para revisarlo).
+import { SITE } from '../data/site';
+const preview = process.env.VERCEL_ENV === 'preview' || import.meta.env.DEV;
+const href = SITE.googleReview || (preview ? 'https://www.google.com/search?q=NORDVERA+C%C3%B3rdoba' : '');
+---
+{href && (
+<section id="resenas" class="bg-nordvera-gold text-nordvera-blue py-14 md:py-16">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div>
+      <div class="flex gap-1 mb-3" aria-hidden="true">
+        {[1,2,3,4,5].map(() => <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>)}
+      </div>
+      <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight">¿Ya hemos trabajado juntos?</h2>
+      <p class="mt-2 text-nordvera-blue/80 text-lg">Tu opinión en Google ayuda a otras familias de Córdoba a encontrarnos.</p>
+    </div>
+    <a href={href} target="_blank" rel="noopener noreferrer" class="shrink-0 inline-block bg-nordvera-blue text-nordvera-light font-bold px-8 py-4 text-sm uppercase tracking-[0.18em] hover:bg-nordvera-ink transition-colors text-center">Déjanos tu reseña</a>
+  </div>
+</section>
+)}
