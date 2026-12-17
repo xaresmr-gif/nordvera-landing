@@ -1,17 +1,18 @@
 // Descarga los últimos reels de @nordvera.home antes de construir la web.
 //
+// Lo ejecuta la tarea de GitHub «Actualizar reels de Instagram» cada 2 horas.
 // Lee el feed JSON de Behold (https://behold.so), que se encarga de la conexión
-// con Instagram y de renovar el permiso. La dirección del feed va en la variable
-// de entorno BEHOLD_FEED_URL (configurada en Vercel, nunca en el repositorio).
+// con Instagram y de renovar el permiso. La dirección del feed va en el secreto
+// BEHOLD_FEED_URL del repositorio, nunca escrita en el código.
 //
-// Resultado:
+// Resultado (se guarda en el repositorio y Vercel publica al detectar el cambio):
 //   src/data/reels-auto.json   lista de reels (id, título, texto, portada, fecha)
 //   public/reels/auto/*.jpg    portadas guardadas en la propia web
 //
-// Si falta la variable o el feed falla, no rompe nada: la web usa la lista
-// manual de src/data/site.ts y la construcción sigue adelante.
+// Si falta la variable o el feed falla, no toca nada: la web sigue con los
+// reels que ya tenía (y, si no hay ninguno, con la lista manual de site.ts).
 
-import { mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdir, writeFile, rm, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -64,19 +65,21 @@ const shortcode = (permalink = '') => permalink.match(/\/(?:reel|reels|p|tv)\/([
 
 async function main() {
   if (!feedUrl) {
-    log('Sin BEHOLD_FEED_URL: se usa la lista manual.');
-    await writeFile(OUT_JSON, '[]\n');
+    log('Sin BEHOLD_FEED_URL: no se cambia nada.');
     return;
   }
 
   const feed = await getJson(feedUrl);
-  const posts = (feed.posts || [])
+  if (!Array.isArray(feed.posts)) throw new Error('feed sin publicaciones');
+  const posts = feed.posts
     .filter((p) => p.mediaType === 'VIDEO')
     .sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)))
     .slice(0, MAX);
 
-  await rm(OUT_DIR, { recursive: true, force: true });
-  await mkdir(OUT_DIR, { recursive: true });
+  if (!posts.length) throw new Error('el feed no trae vídeos');
+  const TMP = OUT_DIR + '.tmp';
+  await rm(TMP, { recursive: true, force: true });
+  await mkdir(TMP, { recursive: true });
 
   const reels = [];
   for (const p of posts) {
@@ -90,7 +93,7 @@ async function main() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const type = res.headers.get('content-type') || '';
         const ext = type.includes('webp') ? 'webp' : type.includes('png') ? 'png' : 'jpg';
-        await writeFile(path.join(OUT_DIR, `${id}.${ext}`), Buffer.from(await res.arrayBuffer()));
+        await writeFile(path.join(TMP, `${id}.${ext}`), Buffer.from(await res.arrayBuffer()));
         cover = `/reels/auto/${id}.${ext}`;
       } catch (e) {
         log(`Portada de ${id} no descargada (${e.message}).`);
@@ -99,11 +102,12 @@ async function main() {
     reels.push({ id, ...titleAndText(p.prunedCaption || p.caption), cover, date: p.timestamp });
   }
 
+  await rm(OUT_DIR, { recursive: true, force: true });
+  await rename(TMP, OUT_DIR);
   await writeFile(OUT_JSON, JSON.stringify(reels, null, 2) + '\n');
   log(`${reels.length} reels del feed guardados.`);
 }
 
-main().catch(async (e) => {
-  log(`No se pudo leer el feed (${e.message}): se usa la lista manual.`);
-  await writeFile(OUT_JSON, '[]\n').catch(() => {});
+main().catch((e) => {
+  log(`No se pudo leer el feed (${e.message}): no se cambia nada.`);
 });

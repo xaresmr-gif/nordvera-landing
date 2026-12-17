@@ -1,26 +1,41 @@
-# Reconstruye la web dos veces al día para que aparezcan los reels nuevos de
-# Instagram. Llama al «Deploy Hook» de Vercel, guardado como secreto del
-# repositorio con el nombre VERCEL_DEPLOY_HOOK (Settings > Secrets > Actions).
+# Cada 2 horas mira si hay reels nuevos en @nordvera.home (feed de Behold) y,
+# si los hay, guarda la lista y las portadas en el repositorio. Vercel publica
+# la web sola al ver el cambio. La dirección del feed es el secreto
+# BEHOLD_FEED_URL (Settings > Secrets and variables > Actions).
 name: Actualizar reels de Instagram
 
 on:
   schedule:
-    # Horas en UTC: 07:15 y 20:15 en Madrid (invierno), 08:15 y 21:15 (verano).
-    - cron: "15 6 * * *"
-    - cron: "15 19 * * *"
+    - cron: "23 */2 * * *"
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-reels
+  cancel-in-progress: false
+
 jobs:
-  rebuild:
+  reels:
     runs-on: ubuntu-latest
     steps:
-      - name: Pedir a Vercel una nueva publicación
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Leer el feed y descargar portadas
         env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          BEHOLD_FEED_URL: ${{ secrets.BEHOLD_FEED_URL }}
+        run: node scripts/fetch-reels.mjs
+      - name: Guardar si hay cambios
         run: |
-          if [ -z "$HOOK" ]; then
-            echo "Falta el secreto VERCEL_DEPLOY_HOOK; no se hace nada."
+          git add -A src/data/reels-auto.json public/reels
+          if git diff --cached --quiet; then
+            echo "Sin reels nuevos."
             exit 0
           fi
-          curl -fsS -X POST "$HOOK" > /dev/null
-          echo "Vercel está reconstruyendo la web."
+          git config user.name "nordvera-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Reels de Instagram actualizados"
+          git push
