@@ -60,7 +60,11 @@ import { SITE } from '../data/site';
       <p class="text-nordvera-light/50 text-xs">
         &copy; {new Date().getFullYear()} NORDVERA. Todos los derechos reservados.
       </p>
-      <!-- Pendiente: Aviso legal, Privacidad y Cookies cuando estén los datos de la sociedad -->
+      <nav class="flex gap-5 text-xs" aria-label="Información legal">
+        <a href="/aviso-legal" class="text-nordvera-light/50 hover:text-white">Aviso legal</a>
+        <a href="/privacidad" class="text-nordvera-light/50 hover:text-white">Privacidad</a>
+        <a href="/cookies" class="text-nordvera-light/50 hover:text-white">Cookies</a>
+      </nav>
     </div>
   </div>
 </footer>

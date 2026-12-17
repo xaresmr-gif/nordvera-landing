@@ -17,8 +17,26 @@ export const SITE = {
   googleReview: "https://g.page/r/Cf8gi0oECneFEBM/review",
 };
 
-export const whatsapp = (text = "Hola, quiero pedir presupuesto para una reforma") =>
-  `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+// Datos legales de la sociedad. BORRADOR: rellenar con lo que diga la gestoría.
+// Mientras «draft» sea true, las páginas legales salen marcadas como borrador y sin indexar.
+export const LEGAL = {
+  draft: true,
+  titular: "[RAZÓN SOCIAL PENDIENTE]",
+  nif: "[NIF PENDIENTE]",
+  domicilio: "[DOMICILIO SOCIAL PENDIENTE]",
+  registro: "[DATOS DEL REGISTRO MERCANTIL PENDIENTES]",
+  actualizado: "diciembre de 2026",
+};
+
+// Todos los WhatsApp que salen de la web empiezan igual, para saber que el
+// cliente viene de nordvera.es (Instagram y TikTok usan sus propios textos).
+export const WEB_ORIGIN = "Hola, os escribo desde la web nordvera.es.";
+export const waText = (text = "Quiero pedir presupuesto para una reforma.") => {
+  const t = text.replace(/^hola,?\s*/i, "");
+  return `${WEB_ORIGIN} ${t.charAt(0).toUpperCase()}${t.slice(1)}`;
+};
+export const whatsapp = (text?: string) =>
+  `https://wa.me/${phone}?text=${encodeURIComponent(waText(text))}`;
 
 // Servicios: acordeón de la portada y una página propia por servicio (/servicios/<slug>).
 export const SERVICES = [
@@ -36,6 +54,7 @@ export const SERVICES = [
 export const OBRAS = [
   { slug: "azotea-con-vistas-a-la-sierra", title: "Una azotea con vistas a la sierra", short: "Azotea con vistas a la sierra", summary: "Caseta técnica para esconder los conductos de extracción y enlucido del muro y del castillete.", cover: "/obras/azotea/despues-pergola.webp", og: "/og/obra-azotea.jpg" },
   { slug: "patio-convertido-en-comedor-con-lucernario", title: "Del patio olvidado al comedor con más luz", short: "Patio convertido en comedor con lucernario", summary: "Un patio interior unido al salón y cubierto con un lucernario de vidrio sobre vigas.", cover: "/obras/patio/resultado-comedor.webp", og: "/og/obra-patio.jpg" },
+  { slug: "reforma-clinica-veterinaria-cordoba", title: "Una clínica veterinaria renovada por dentro", short: "Reforma de una clínica veterinaria", summary: "Suelo laminado en todo el local, puertas nuevas en acabado roble y baño con ducha.", cover: "/obras/clinica/despues-sala.webp", og: "/og/obra-clinica.jpg" },
 ];
 
 // Preguntas frecuentes. Solo respuestas reales, confirmadas por NORDVERA.

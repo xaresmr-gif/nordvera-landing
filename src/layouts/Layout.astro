@@ -9,6 +9,7 @@ const {
   image = '/og-nordvera.jpg',
   imageAlt = "NORDVERA · Transformamos espacios. Creamos hogares.",
   schema = [],
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
@@ -38,6 +39,7 @@ const localBusiness = {
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
+		{noindex && <meta name="robots" content="noindex" />}
 		<meta name="theme-color" content="#14110F" />
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<link rel="apple-touch-icon" href="/logo-192.png" />

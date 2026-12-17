@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import ObraClinica from '../../components/ObraClinica.astro';
+import ObrasMas from '../../components/ObrasMas.astro';
+import Process from '../../components/Process.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import { OBRAS } from '../../data/site';
+const obra = OBRAS.find((o) => o.slug === 'reforma-clinica-veterinaria-cordoba')!;
+---
+<Layout title={`${obra.short} · Obra real en Córdoba | NORDVERA`} description={`${obra.summary} Obra real de NORDVERA en Córdoba, con fotos del antes y el después.`} image={obra.og} imageAlt={obra.short}>
+  <Header />
+  <main>
+    <ObraClinica standalone />
+    <ObrasMas except={obra.slug} title="Otras obras" />
+    <Process />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>
