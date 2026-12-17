@@ -10,13 +10,42 @@ const pasos = [
   { n: "04", t: "Presupuesto cerrado", d: "Con el diseño decidido, el presupuesto sale desglosado y sin sorpresas." },
 ];
 
-const imgs = [
-  { src: "/disenos/apartamento-centro/salon.webp", t: "Salón y cocina" },
-  { src: "/disenos/apartamento-centro/cocina.webp", t: "Cocina lineal" },
-  { src: "/disenos/apartamento-centro/dormitorio.webp", t: "Dormitorio" },
-  { src: "/disenos/apartamento-centro/bano.webp", t: "Baño" },
+// Cada propuesta va por separado, sin nombres de cliente, con la etiqueta «Diseño 3D».
+const casos = [
+  {
+    id: "vivienda",
+    tipo: "Vivienda",
+    titulo: "Vivienda · Córdoba",
+    texto: "Una vivienda de unos 19 m² con baño en diagonal, pensada al milímetro: sofá cama y cocina en línea, mesa redonda para cuatro, y un baño con ducha, váter y termo bien resueltos.",
+    puntos: ["Cocina lineal con frigorífico integrado bajo la encimera", "Sofá cama y mesa redonda: salón y comedor en 5 metros", "Baño con ducha de 120 × 80 cm y mampara"],
+    aspect: "aspect-[9/16]",
+    cols: "grid-cols-3",
+    imgs: [
+      { src: "/disenos/vivienda-1/salon.webp", t: "Salón y cocina" },
+      { src: "/disenos/vivienda-1/cocina.webp", t: "Cocina lineal" },
+      { src: "/disenos/vivienda-1/bano.webp", t: "Baño" },
+    ],
+    tour: "/recorridos/vivienda-1/index.html",
+    tourTitulo: "Recorrido 3D de la vivienda",
+  },
+  {
+    id: "apartamento",
+    tipo: "Apartamento turístico",
+    titulo: "Apartamento turístico · Centro de Córdoba",
+    texto: "Un estudio alargado de 7 metros convertido en vivienda completa: cocina lineal, salón, dormitorio y un baño nuevo, aprovechando cada hueco con muebles a medida.",
+    puntos: ["Cajoneras a medida en los huecos de las ventanas", "Mesa abatible para ganar espacio en el salón", "Baño con ducha de 120 cm y mampara negra"],
+    aspect: "aspect-[3/4]",
+    cols: "grid-cols-2",
+    imgs: [
+      { src: "/disenos/apartamento-centro/salon.webp", t: "Salón y cocina" },
+      { src: "/disenos/apartamento-centro/cocina.webp", t: "Cocina lineal" },
+      { src: "/disenos/apartamento-centro/dormitorio.webp", t: "Dormitorio" },
+      { src: "/disenos/apartamento-centro/bano.webp", t: "Baño" },
+    ],
+    tour: "/recorridos/visor.html?f=apartamento-centro&embed=1",
+    tourTitulo: "Recorrido 3D del apartamento",
+  },
 ];
-const tour = "/recorridos/visor.html?f=apartamento-centro&embed=1";
 ---
 <section id="diseno" class="bg-nordvera-light text-nordvera-blue py-24 md:py-32 overflow-hidden">
   <div class="max-w-7xl mx-auto px-5 md:px-8">
@@ -41,38 +70,38 @@ const tour = "/recorridos/visor.html?f=apartamento-centro&embed=1";
       ))}
     </ol>
 
-    <!-- Caso: propuesta de diseño -->
-    <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center">
-      <div class="order-2 lg:order-1">
-        <p class="reveal text-[11px] tracking-[0.3em] uppercase text-nordvera-blue/50 mb-3">Propuesta de diseño</p>
-        <h3 class="reveal text-3xl md:text-4xl font-extrabold tracking-tight mb-5" data-delay="1">Apartamento · Centro de Córdoba</h3>
-        <p class="reveal text-nordvera-blue/70 text-lg font-light mb-6" data-delay="2">
-          Un estudio alargado de 7 metros convertido en vivienda completa: cocina lineal, salón, dormitorio y un baño nuevo, aprovechando cada hueco con muebles a medida.
-        </p>
-        <ul class="reveal space-y-2 text-nordvera-blue/75 mb-8" data-delay="2">
-          <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-nordvera-gold shrink-0"></span>Cajoneras a medida en los huecos de las ventanas</li>
-          <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-nordvera-gold shrink-0"></span>Mesa abatible para ganar espacio en el salón</li>
-          <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-nordvera-gold shrink-0"></span>Baño con ducha de 120 cm y mampara negra</li>
-        </ul>
-        <div class="reveal flex flex-wrap gap-3" data-delay="3">
-          <button type="button" id="tourOpen" class="inline-flex items-center gap-3 bg-nordvera-blue text-nordvera-light font-bold px-7 py-4 text-xs uppercase tracking-[0.18em] hover:bg-nordvera-gold hover:text-nordvera-blue transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-            Recorrer en 3D
-          </button>
-          <a href={whatsapp("Hola, me interesa un diseño con recorrido 3D para mi vivienda")} target="_blank" rel="noopener noreferrer" class="inline-flex items-center border border-nordvera-blue/25 font-bold px-7 py-4 text-xs uppercase tracking-[0.18em] hover:border-nordvera-gold hover:text-nordvera-gold transition-colors">Quiero mi diseño</a>
+    <!-- Propuestas de diseño: una por cliente, sin nombres -->
+    {casos.map((c, ci) => (
+      <div class={`grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center ${ci > 0 ? "mt-24" : ""}`} id={`diseno-${c.id}`}>
+        <div class="order-2 lg:order-1">
+          <p class="reveal inline-flex items-center gap-2 text-[11px] tracking-[0.3em] uppercase text-nordvera-blue/50 mb-3"><span class="bg-nordvera-gold text-nordvera-blue font-bold tracking-[0.18em] px-2.5 py-1 rounded-full">Diseño 3D</span>{c.tipo}</p>
+          <h3 class="reveal text-3xl md:text-4xl font-extrabold tracking-tight mb-5" data-delay="1">{c.titulo}</h3>
+          <p class="reveal text-nordvera-blue/70 text-lg font-light mb-6" data-delay="2">{c.texto}</p>
+          <ul class="reveal space-y-2 text-nordvera-blue/75 mb-8" data-delay="2">
+            {c.puntos.map((pt) => (
+              <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-nordvera-gold shrink-0"></span>{pt}</li>
+            ))}
+          </ul>
+          <div class="reveal flex flex-wrap gap-3" data-delay="3">
+            <button type="button" class="tour-open inline-flex items-center gap-3 bg-nordvera-blue text-nordvera-light font-bold px-7 py-4 text-xs uppercase tracking-[0.18em] hover:bg-nordvera-gold hover:text-nordvera-blue transition-colors" data-tour={c.tour} data-title={c.tourTitulo}>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+              Recorrer en 3D
+            </button>
+            <a href={whatsapp("Hola, me interesa un diseño con recorrido 3D para mi vivienda")} target="_blank" rel="noopener noreferrer" class="inline-flex items-center border border-nordvera-blue/25 font-bold px-7 py-4 text-xs uppercase tracking-[0.18em] hover:border-nordvera-gold hover:text-nordvera-gold transition-colors">Quiero mi diseño</a>
+          </div>
+          <p class="text-xs text-nordvera-blue/45 mt-5">Diseño 3D: imágenes de la propuesta, no de la obra terminada.</p>
         </div>
-        <p class="text-xs text-nordvera-blue/45 mt-5">Imágenes de la propuesta de diseño, no de la obra terminada.</p>
-      </div>
 
-      <div class="order-1 lg:order-2 grid grid-cols-2 gap-3 md:gap-4">
-        {imgs.map((im, i) => (
-          <figure class={`reveal relative overflow-hidden rounded-2xl group ${i % 2 === 1 ? "mt-8 md:mt-12" : ""}`} data-delay={String(i + 1)}>
-            <img src={im.src} alt={`Propuesta de diseño: ${im.t}`} loading="lazy" class="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-105" />
-            <figcaption class="absolute left-3 bottom-3 bg-nordvera-blue/80 text-nordvera-light text-[11px] font-semibold tracking-wide px-3 py-1.5 rounded-full">{im.t}</figcaption>
-          </figure>
-        ))}
+        <div class={`order-1 lg:order-2 grid ${c.cols} gap-3 md:gap-4`}>
+          {c.imgs.map((im, i) => (
+            <figure class={`reveal relative overflow-hidden rounded-2xl group ${c.cols === "grid-cols-2" && i % 2 === 1 ? "mt-8 md:mt-12" : ""}`} data-delay={String(i + 1)}>
+              <img src={im.src} alt={`Diseño 3D de ${c.tipo.toLowerCase()}: ${im.t}`} loading="lazy" class={`w-full ${c.aspect} object-cover transition-transform duration-700 group-hover:scale-105`} />
+              <figcaption class="absolute left-3 bottom-3 bg-nordvera-blue/80 text-nordvera-light text-[11px] font-semibold tracking-wide px-3 py-1.5 rounded-full">{im.t}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
-    </div>
+    ))}
 
     <!-- Condiciones (sin importes hasta que se aprueben) -->
     <div class="mt-20 grid md:grid-cols-2 gap-5">
@@ -98,18 +127,18 @@ const tour = "/recorridos/visor.html?f=apartamento-centro&embed=1";
 
 <!-- Recorrido 3D a pantalla completa -->
 <div id="tourModal" class="fixed inset-0 z-[110] hidden bg-nordvera-blue" role="dialog" aria-modal="true" aria-label="Recorrido 3D">
-  <iframe id="tourFrame" title="Recorrido 3D del apartamento" class="absolute inset-0 w-full h-full border-0" allow="fullscreen"></iframe>
+  <iframe id="tourFrame" title="Recorrido 3D" class="absolute inset-0 w-full h-full border-0" allow="fullscreen"></iframe>
   <button type="button" id="tourClose" class="absolute top-3 right-3 z-10 w-11 h-11 rounded-full bg-nordvera-blue text-nordvera-gold flex items-center justify-center shadow-xl" aria-label="Cerrar recorrido">
     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
 </div>
 
-<script define:vars={{ tour }}>
+<script>
   const modal = document.getElementById('tourModal');
-  const frame = document.getElementById('tourFrame');
-  const open = () => { frame.src = tour; modal.classList.remove('hidden'); document.body.style.overflow = 'hidden'; document.documentElement.classList.add('menu-open'); };
-  const close = () => { modal.classList.add('hidden'); frame.src = 'about:blank'; document.body.style.overflow = ''; document.documentElement.classList.remove('menu-open'); };
-  document.getElementById('tourOpen').addEventListener('click', open);
-  document.getElementById('tourClose').addEventListener('click', close);
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+  const frame = document.getElementById('tourFrame') as HTMLIFrameElement;
+  const open = (src: string, title: string) => { frame.title = title; frame.src = src; modal!.classList.remove('hidden'); document.body.style.overflow = 'hidden'; document.documentElement.classList.add('menu-open'); };
+  const close = () => { modal!.classList.add('hidden'); frame.src = 'about:blank'; document.body.style.overflow = ''; document.documentElement.classList.remove('menu-open'); };
+  document.querySelectorAll<HTMLElement>('.tour-open').forEach((b) => b.addEventListener('click', () => open(b.dataset.tour!, b.dataset.title || 'Recorrido 3D')));
+  document.getElementById('tourClose')!.addEventListener('click', close);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal!.classList.contains('hidden')) close(); });
 </script>
