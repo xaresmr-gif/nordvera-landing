@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import { LEGAL } from '../../data/site';
+const { title, description } = Astro.props;
+---
+<Layout title={`${title} | NORDVERA`} description={description} noindex={LEGAL.draft}>
+  <Header />
+  <main class="bg-nordvera-light text-nordvera-blue pt-36 md:pt-44 pb-24">
+    <article class="legal max-w-3xl mx-auto px-5 md:px-8">
+      {LEGAL.draft && (
+        <p class="mb-10 rounded-lg border border-nordvera-gold bg-nordvera-gold/15 px-5 py-4 text-sm font-semibold">
+          BORRADOR pendiente de revisar con la asesoría. Los datos entre corchetes se completarán con los de la sociedad.
+        </p>
+      )}
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05] mb-4">{title}</h1>
+      <p class="text-sm text-nordvera-blue/60 mb-12">Última actualización: {LEGAL.actualizado}</p>
+      <slot />
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  .legal h2 { font-size: 1.35rem; font-weight: 800; margin: 2.5rem 0 .75rem; }
+  .legal p, .legal li { font-weight: 300; line-height: 1.75; color: rgb(20 17 15 / .8); }
+  .legal p { margin: 0 0 1rem; }
+  .legal ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1rem; }
+  .legal a { color: #9a7420; text-decoration: underline; }
+  .legal strong { font-weight: 700; color: rgb(20 17 15); }
+</style>

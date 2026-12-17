@@ -1,0 +1,24 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+import { SITE } from '../data/site';
+---
+<LegalPage title="Política de cookies" description="Qué cookies y tecnologías similares usa la web de NORDVERA.">
+  <h2>1. Qué son las cookies</h2>
+  <p>Son pequeños archivos que algunas webs guardan en tu navegador para recordar información sobre tu visita.</p>
+
+  <h2>2. Cookies de esta web</h2>
+  <p><strong>Esta web no instala cookies propias</strong> ni cookies de publicidad. Por eso no te mostramos un aviso para aceptarlas al entrar.</p>
+  <ul>
+    <li><strong>Estadísticas de visitas (Vercel Web Analytics):</strong> contamos las visitas de forma agregada y anónima, sin cookies y sin identificarte.</li>
+    <li><strong>Tipografía y recorridos 3D:</strong> se sirven desde la propia web, sin conectar con terceros.</li>
+  </ul>
+
+  <h2>3. Contenido de terceros que abres tú</h2>
+  <p>Si pulsas en un reel, se abre el reproductor de Instagram dentro de la web; Instagram (Meta) puede entonces usar sus propias cookies según su <a href="https://privacycenter.instagram.com/policies/cookies/" target="_blank" rel="noopener noreferrer">política de cookies</a>. Lo mismo ocurre al pulsar los enlaces a WhatsApp, Instagram o Google. Hasta que no pulsas, no se carga nada de esos servicios.</p>
+
+  <h2>4. Cómo bloquear o borrar cookies</h2>
+  <p>Puedes borrar o bloquear las cookies desde la configuración de tu navegador (Chrome, Safari, Firefox, Edge…).</p>
+
+  <h2>5. Cambios</h2>
+  <p>Si en el futuro usamos cookies que necesiten tu consentimiento, lo pediremos antes de instalarlas y actualizaremos esta página. Para cualquier duda, escríbenos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</LegalPage>
