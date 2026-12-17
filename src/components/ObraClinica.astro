@@ -1,0 +1,77 @@
+---
+import ObraLinks from './ObraLinks.astro';
+const { standalone = false } = Astro.props;
+const Heading = standalone ? 'h1' : 'h2';
+// Tercera obra real: reforma de una clínica veterinaria en Córdoba.
+// Sin nombre del cliente en la web; fotos reales de la obra.
+const pares = [
+  { zona: "Sala principal", text: "Fuera el suelo de baldosa a cuadros: suelo laminado en tono madera en toda la clínica, con su rodapié.", antes: "/obras/clinica/antes-sala.webp", despues: "/obras/clinica/despues-sala.webp" },
+  { zona: "Puertas", text: "Cambiamos las puertas antiguas por puertas nuevas en acabado roble, a juego con el suelo.", antes: "/obras/clinica/antes-puertas.webp", despues: "/obras/clinica/despues-puertas.webp" },
+  { zona: "Baño", text: "Quitamos la cortina y montamos un plato de ducha con mampara, con el mismo suelo que el resto del local.", antes: "/obras/clinica/antes-bano.webp", despues: "/obras/clinica/despues-bano.webp" },
+];
+const galeria = [
+  { img: "/obras/clinica/resultado-ducha.webp", alt: "Ducha nueva con mampara en el baño de la clínica" },
+  { img: "/obras/clinica/resultado-espera.webp", alt: "Sala de espera con el suelo nuevo" },
+  { img: "/obras/clinica/resultado-consulta.webp", alt: "Consulta con el suelo laminado nuevo" },
+  { img: "/obras/clinica/resultado-puerta.webp", alt: "Puerta nueva en acabado roble" },
+  { img: "/obras/clinica/resultado-pasillo.webp", alt: "Pasillo con dos puertas nuevas" },
+  { img: "/obras/clinica/resultado-rodapie.webp", alt: "Detalle del rodapié en una esquina" },
+];
+---
+<section id="obra-clinica" class:list={[standalone && "pt-36! md:pt-44!", "bg-nordvera-blue text-nordvera-light py-24 md:py-32"]}>
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5">Obra real · Local comercial · Córdoba</p>
+    <Heading class="reveal text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] mb-6" data-delay="1">Una clínica veterinaria<br/><span class="text-nordvera-gold">renovada por dentro</span></Heading>
+    <p class="reveal text-nordvera-light/70 text-lg font-light mb-12 max-w-2xl" data-delay="2">
+      Suelo nuevo en todo el local, puertas nuevas y un baño con ducha. Toca cada foto para ver el antes y el después.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+      {pares.map((p, i) => (
+        <figure class="reveal" data-delay={String(i + 1)}>
+          <button type="button" class="ba-card relative block w-full aspect-[3/4] rounded-2xl overflow-hidden bg-black" aria-pressed="false" aria-label={`${p.zona}: ver antes y después`}>
+            <img src={p.despues} alt={`${p.zona} después de la reforma`} loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+            <img src={p.antes} alt={`${p.zona} antes de la reforma`} loading="lazy" class="ba-antes absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0" />
+            <span class="ba-tag absolute bottom-4 left-4 bg-nordvera-gold text-nordvera-blue text-[11px] font-extrabold tracking-[0.2em] uppercase px-3 py-1.5 rounded-full">Después</span>
+            <span class="absolute bottom-4 right-4 bg-black/60 text-white text-[10px] tracking-[0.2em] uppercase px-3 py-1.5 rounded-full">Toca: ver antes</span>
+          </button>
+          <figcaption class="mt-4">
+            <span class="block text-lg md:text-xl font-bold">{p.zona}</span>
+            <span class="block text-nordvera-light/65 font-light mt-1 leading-relaxed">{p.text}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <ObraLinks slug="reforma-clinica-veterinaria-cordoba" standalone={standalone} />
+
+    {standalone && (
+      <div class="mt-20 md:mt-28">
+        <div class="flex items-end justify-between gap-6 mb-8">
+          <h2 class="reveal text-2xl md:text-4xl font-extrabold tracking-tight">Así quedó</h2>
+          <p class="reveal text-[11px] tracking-[0.3em] uppercase text-nordvera-light/40" data-delay="1">Desliza →</p>
+        </div>
+        <div class="no-scrollbar flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 scroll-pl-5 md:mx-0 md:px-0 md:scroll-pl-0 pb-2">
+          {galeria.map((g, i) => (
+            <figure class="reveal snap-start shrink-0 w-[78%] sm:w-[45%] lg:w-[31%] aspect-[3/4] rounded-2xl overflow-hidden group" data-delay={String((i % 3) + 1)}>
+              <img src={g.img} alt={g.alt} loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".ba-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const on = card.getAttribute("aria-pressed") !== "true";
+      card.setAttribute("aria-pressed", on ? "true" : "false");
+      card.querySelector(".ba-antes")?.classList.toggle("opacity-0", !on);
+      const tag = card.querySelector(".ba-tag");
+      if (tag) tag.textContent = on ? "Antes" : "Después";
+      const hint = card.querySelector("span:last-child");
+      if (hint) hint.textContent = on ? "Toca: ver después" : "Toca: ver antes";
+    });
+  });
+</script>

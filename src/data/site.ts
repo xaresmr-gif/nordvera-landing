@@ -54,6 +54,7 @@ export const SERVICES = [
 export const OBRAS = [
   { slug: "azotea-con-vistas-a-la-sierra", title: "Una azotea con vistas a la sierra", short: "Azotea con vistas a la sierra", summary: "Caseta técnica para esconder los conductos de extracción y enlucido del muro y del castillete.", cover: "/obras/azotea/despues-pergola.webp", og: "/og/obra-azotea.jpg" },
   { slug: "patio-convertido-en-comedor-con-lucernario", title: "Del patio olvidado al comedor con más luz", short: "Patio convertido en comedor con lucernario", summary: "Un patio interior unido al salón y cubierto con un lucernario de vidrio sobre vigas.", cover: "/obras/patio/resultado-comedor.webp", og: "/og/obra-patio.jpg" },
+  { slug: "reforma-clinica-veterinaria-cordoba", title: "Una clínica veterinaria renovada por dentro", short: "Reforma de una clínica veterinaria", summary: "Suelo laminado en todo el local, puertas nuevas en acabado roble y baño con ducha.", cover: "/obras/clinica/despues-sala.webp", og: "/og/obra-clinica.jpg" },
 ];
 
 // Preguntas frecuentes. Solo respuestas reales, confirmadas por NORDVERA.
