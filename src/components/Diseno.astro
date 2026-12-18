@@ -44,6 +44,7 @@ const casos = [
     ],
     tour: "/recorridos/visor.html?f=apartamento-centro&embed=1",
     tourTitulo: "Recorrido 3D del apartamento",
+    hiper: "/visita/estudio-cordoba/",
   },
 ];
 ---
@@ -85,10 +86,17 @@ const casos = [
           <div class="reveal flex flex-wrap gap-3" data-delay="3">
             <button type="button" class="tour-open inline-flex items-center gap-3 bg-nordvera-blue text-nordvera-light font-bold px-7 py-4 text-xs uppercase tracking-[0.18em] hover:bg-nordvera-gold hover:text-nordvera-blue transition-colors" data-tour={c.tour} data-title={c.tourTitulo}>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-              Recorrer en 3D
+              Recorrido 3D
             </button>
+            {c.hiper && (
+              <a href={c.hiper} class="inline-flex items-center gap-3 bg-gradient-to-r from-nordvera-gold to-[#f0cf7a] text-nordvera-blue font-extrabold px-7 py-4 text-xs uppercase tracking-[0.18em] shadow-[0_10px_30px_-10px_rgba(217,166,46,.8)] ring-2 ring-nordvera-gold/40 hover:brightness-105 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Recorrido virtual hiperrealista
+              </a>
+            )}
             <a href={whatsapp("Hola, me interesa un diseño con recorrido 3D para mi vivienda")} target="_blank" rel="noopener noreferrer" class="inline-flex items-center border border-nordvera-blue/25 font-bold px-7 py-4 text-xs uppercase tracking-[0.18em] hover:border-nordvera-gold hover:text-nordvera-gold transition-colors">Quiero mi diseño</a>
           </div>
+          {c.hiper && <p class="text-xs text-nordvera-blue/60 mt-4">El recorrido hiperrealista se abre en pantalla completa: 360° por zonas, caminar por dentro y vista aérea. Con el botón Atrás vuelves aquí.</p>}
           <p class="text-xs text-nordvera-blue/45 mt-5">Diseño 3D: imágenes de la propuesta, no de la obra terminada.</p>
         </div>
 
