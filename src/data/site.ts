@@ -30,7 +30,7 @@ export const LEGAL = {
 
 // Todos los WhatsApp que salen de la web empiezan igual, para saber que el
 // cliente viene de nordvera.es (Instagram y TikTok usan sus propios textos).
-export const WEB_ORIGIN = "Hola, os escribo desde la web nordvera.es.";
+export const WEB_ORIGIN = "Hola, os escribo desde la web nordvera.es (web).";
 export const waText = (text = "Quiero pedir presupuesto para una reforma.") => {
   const t = text.replace(/^hola,?\s*/i, "");
   return `${WEB_ORIGIN} ${t.charAt(0).toUpperCase()}${t.slice(1)}`;

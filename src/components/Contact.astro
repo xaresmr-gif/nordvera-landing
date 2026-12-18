@@ -70,7 +70,7 @@
     
     // Construct the WhatsApp message as requested:
     // "Hola, soy Juan. Me gustaría solicitar una visita para estudiar una reforma integral en mi vivienda de Córdoba."
-    let whatsappText = `Hola, os escribo desde la web nordvera.es${window.NV_REF ? ' (' + window.NV_REF + ')' : ''}. Soy ${nombre}. Me gustaría solicitar una visita para estudiar un proyecto de ${tipo} en ${localidad}.`;
+    let whatsappText = `Hola, os escribo desde la web nordvera.es (${window.NV_REF || 'web'}). Soy ${nombre}. Me gustaría solicitar una visita para estudiar un proyecto de ${tipo} en ${localidad}.`;
     
     if (mensaje) {
       whatsappText += `\n\nDetalles adicionales:\n${mensaje}`;
