@@ -1,0 +1,63 @@
+---
+// «Experiencias 3D»: recorridos virtuales hiperrealistas, uno por proyecto, sin nombres de cliente.
+// Para añadir otro: copiar el visor a public/visita/<ruta>/index.html y sumar una entrada a `experiencias`.
+import { whatsapp } from '../data/site';
+
+const experiencias = [
+  {
+    tipo: "Apartamento turístico",
+    titulo: "Estudio en Córdoba",
+    texto: "Un estudio de 7,22 × 1,90 m recorrido como si ya estuviera hecho: vistas de 360° en cada zona, paseo libre por dentro y una maqueta aérea para entender toda la distribución.",
+    detalles: ["Seis zonas en 360° con luz y materiales realistas", "Caminar por dentro con el móvil o el ratón", "Vista aérea y mesa abatible que se abre y se cierra"],
+    href: "/visita/estudio-cordoba/",
+    img: "/disenos/estudio-cordoba/salon.webp",
+    img2: "/disenos/estudio-cordoba/cocina-bano.webp",
+  },
+];
+---
+<section id="experiencias-3d" class="bg-nordvera-blue text-nordvera-light py-24 md:py-32 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-20 items-end mb-14">
+      <div>
+        <p class="reveal text-nordvera-gold text-xs tracking-[0.35em] uppercase mb-5 font-semibold">Experiencias 3D</p>
+        <h2 class="reveal text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02]" data-delay="1">Entra en tu casa<br/><span class="text-nordvera-gold">antes de construirla</span></h2>
+      </div>
+      <p class="reveal text-nordvera-light/70 text-lg font-light max-w-lg" data-delay="2">
+        Recorridos virtuales hiperrealistas para pasear por el proyecto desde el móvil, la tablet o el ordenador. Cada experiencia es un proyecto real de diseño.
+      </p>
+    </div>
+
+    {experiencias.map((e) => (
+      <article class="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-center">
+        <a href={e.href} class="reveal group relative block rounded-2xl overflow-hidden border border-nordvera-gold/30" aria-label={`${e.titulo}: recorrer vivienda en 3D`}>
+          <div class="grid grid-cols-[1.2fr_1fr] gap-1">
+            <img src={e.img} alt={`Diseño 3D hiperrealista: ${e.titulo}, salón`} loading="lazy" class="w-full h-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-105" />
+            <img src={e.img2} alt={`Diseño 3D hiperrealista: ${e.titulo}, cocina y baño`} loading="lazy" class="w-full h-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+          <span class="absolute left-3 top-3 bg-nordvera-gold text-nordvera-blue text-[11px] font-bold tracking-[0.18em] uppercase px-3 py-1.5 rounded-full">Diseño 3D</span>
+        </a>
+
+        <div>
+          <p class="reveal text-[11px] tracking-[0.3em] uppercase text-nordvera-light/50 mb-3">{e.tipo} · Recorrido hiperrealista</p>
+          <h3 class="reveal text-3xl md:text-4xl font-extrabold tracking-tight mb-5" data-delay="1">{e.titulo}</h3>
+          <p class="reveal text-nordvera-light/70 text-lg font-light mb-6" data-delay="2">{e.texto}</p>
+          <ul class="reveal space-y-2 text-nordvera-light/75 mb-8" data-delay="2">
+            {e.detalles.map((d) => (
+              <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-nordvera-gold shrink-0"></span>{d}</li>
+            ))}
+          </ul>
+          <div class="reveal flex flex-wrap gap-3" data-delay="3">
+            <a href={e.href} class="inline-flex items-center gap-3 bg-nordvera-gold text-nordvera-blue font-bold px-7 py-4 text-xs uppercase tracking-[0.18em] hover:bg-nordvera-light transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+              Recorrer vivienda en 3D
+            </a>
+            <a href={whatsapp("Hola, me interesa un recorrido virtual hiperrealista para mi vivienda")} target="_blank" rel="noopener noreferrer" class="inline-flex items-center border border-nordvera-light/25 font-bold px-7 py-4 text-xs uppercase tracking-[0.18em] hover:border-nordvera-gold hover:text-nordvera-gold transition-colors">Quiero el mío</a>
+          </div>
+          <p class="text-xs text-nordvera-light/45 mt-5">Diseño 3D: imágenes de la propuesta, no de la obra terminada. Se abre en pantalla completa; con el botón Atrás vuelves aquí.</p>
+        </div>
+      </article>
+    ))}
+
+    <p class="reveal mt-16 text-center text-nordvera-light/50 text-sm tracking-wide">Próximamente, más experiencias 3D.</p>
+  </div>
+</section>

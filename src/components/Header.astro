@@ -4,6 +4,7 @@ const links = [
   { href: "/#nosotros", label: "Nosotros" },
   { href: "/#obra", label: "Obras" },
   { href: "/#diseno", label: "Diseño" },
+  { href: "/#experiencias-3d", label: "Recorridos" },
   { href: "/#servicios", label: "Servicios" },
   { href: "/#reels", label: "Reels" },
   { href: "/#contacto", label: "Contacto" },
@@ -21,7 +22,7 @@ const links = [
 
     <nav class="hidden xl:flex items-center gap-8" aria-label="Principal">
       {links.map((l) => (
-        <a href={l.href} class="text-nordvera-light/85 hover:text-nordvera-gold text-[0.8rem] uppercase tracking-[0.2em] transition-colors">{l.label}</a>
+        <a href={l.href} class="whitespace-nowrap text-nordvera-light/85 hover:text-nordvera-gold text-[0.8rem] uppercase tracking-[0.2em] transition-colors">{l.label}</a>
       ))}
     </nav>
 
