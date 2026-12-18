@@ -74,6 +74,26 @@ const localBusiness = {
 		<slot />
 		<WhatsAppFloat />
 
+		<!-- Procedencia: si la visita llega con ?ref=ig-bio (o el nombre de un vídeo), se recuerda
+		     durante la sesión y se añade al mensaje de WhatsApp, para saber qué vídeo trae clientes. -->
+		<script is:inline>
+			(function () {
+				try {
+					const q = new URLSearchParams(location.search).get('ref');
+					if (q) sessionStorage.setItem('nv_ref', q.replace(/[^a-z0-9_-]/gi, '').slice(0, 40));
+					const ref = sessionStorage.getItem('nv_ref');
+					window.NV_REF = ref || '';
+					if (!ref) return;
+					document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
+						const u = new URL(a.href);
+						const t = u.searchParams.get('text') || '';
+						u.searchParams.set('text', t.replace('desde la web nordvera.es.', 'desde la web nordvera.es (' + ref + ').'));
+						a.href = u.toString();
+					});
+				} catch (e) {}
+			})();
+		</script>
+
 		<script is:inline>
 			(function () {
 				const bar = document.getElementById('progress');
