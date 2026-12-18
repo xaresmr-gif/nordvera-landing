@@ -87,7 +87,7 @@ const localBusiness = {
 					document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
 						const u = new URL(a.href);
 						const t = u.searchParams.get('text') || '';
-						u.searchParams.set('text', t.replace('desde la web nordvera.es.', 'desde la web nordvera.es (' + ref + ').'));
+						u.searchParams.set('text', t.replace('nordvera.es (web).', 'nordvera.es (' + ref + ').'));
 						a.href = u.toString();
 					});
 				} catch (e) {}
