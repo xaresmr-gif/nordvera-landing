@@ -95,7 +95,9 @@ const casos = [
         <div class={`order-1 lg:order-2 grid ${c.cols} gap-3 md:gap-4`}>
           {c.imgs.map((im, i) => (
             <figure class={`reveal relative overflow-hidden rounded-2xl group ${c.cols === "grid-cols-2" && i % 2 === 1 ? "mt-8 md:mt-12" : ""}`} data-delay={String(i + 1)}>
-              <img src={im.src} alt={`Diseño 3D de ${c.tipo.toLowerCase()}: ${im.t}`} loading="lazy" class={`w-full ${c.aspect} object-cover transition-transform duration-700 group-hover:scale-105`} />
+              <button type="button" class="foto-open block w-full cursor-zoom-in" data-grupo={c.id} data-i={String(i)} aria-label={`Ampliar foto: ${im.t}`}>
+                <img src={im.src} alt={`Diseño 3D de ${c.tipo.toLowerCase()}: ${im.t}`} loading="lazy" class={`w-full ${c.aspect} object-cover transition-transform duration-700 group-hover:scale-105`} />
+              </button>
               <figcaption class="absolute left-3 bottom-3 bg-nordvera-blue/80 text-nordvera-light text-[11px] font-semibold tracking-wide px-3 py-1.5 rounded-full">{im.t}</figcaption>
             </figure>
           ))}
@@ -125,6 +127,15 @@ const casos = [
   </div>
 </section>
 
+<!-- Foto ampliada -->
+<div id="fotoModal" class="fixed inset-0 z-[300] hidden bg-black/95 items-center justify-center" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <img id="fotoImg" src="" alt="" class="max-w-full max-h-full object-contain select-none" />
+  <p id="fotoCap" class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-nordvera-blue/85 text-nordvera-light text-xs font-semibold tracking-wide px-4 py-2 rounded-full"></p>
+  <button type="button" id="fotoClose" class="absolute top-3 right-3 w-11 h-11 rounded-full bg-nordvera-blue text-nordvera-gold flex items-center justify-center shadow-xl" aria-label="Cerrar foto"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" id="fotoPrev" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-nordvera-blue/80 text-nordvera-gold flex items-center justify-center" aria-label="Foto anterior"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" id="fotoNext" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-nordvera-blue/80 text-nordvera-gold flex items-center justify-center" aria-label="Foto siguiente"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
 <!-- Recorrido 3D a pantalla completa -->
 <div id="tourModal" class="fixed inset-0 z-[110] hidden bg-nordvera-blue" role="dialog" aria-modal="true" aria-label="Recorrido 3D">
   <iframe id="tourFrame" title="Recorrido 3D" class="absolute inset-0 w-full h-full border-0" allow="fullscreen"></iframe>
@@ -134,6 +145,22 @@ const casos = [
 </div>
 
 <script>
+  // Fotos: al pinchar se amplían; flechas, deslizar y Esc para moverse o cerrar.
+  const fm = document.getElementById('fotoModal')!, fImg = document.getElementById('fotoImg') as HTMLImageElement, fCap = document.getElementById('fotoCap')!;
+  let grupo: HTMLElement[] = [], idx = 0, x0 = 0;
+  const show = () => { const b = grupo[idx]; const im = b.querySelector('img')!; fImg.src = im.src; fImg.alt = im.alt; fCap.textContent = b.closest('figure')!.querySelector('figcaption')!.textContent; };
+  const fopen = (b: HTMLElement) => { grupo = [...document.querySelectorAll<HTMLElement>(`.foto-open[data-grupo="${b.dataset.grupo}"]`)]; idx = grupo.indexOf(b); show(); fm.classList.remove('hidden'); fm.classList.add('flex'); document.body.style.overflow = 'hidden'; };
+  const fclose = () => { fm.classList.add('hidden'); fm.classList.remove('flex'); document.body.style.overflow = ''; };
+  const go = (d: number) => { idx = (idx + d + grupo.length) % grupo.length; show(); };
+  document.querySelectorAll<HTMLElement>('.foto-open').forEach((b) => b.addEventListener('click', () => fopen(b)));
+  document.getElementById('fotoClose')!.addEventListener('click', fclose);
+  document.getElementById('fotoPrev')!.addEventListener('click', (e) => { e.stopPropagation(); go(-1); });
+  document.getElementById('fotoNext')!.addEventListener('click', (e) => { e.stopPropagation(); go(1); });
+  fm.addEventListener('click', (e) => { if (e.target === fm) fclose(); });
+  fm.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  fm.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
+  addEventListener('keydown', (e) => { if (fm.classList.contains('hidden')) return; if (e.key === 'Escape') fclose(); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+
   const modal = document.getElementById('tourModal');
   const frame = document.getElementById('tourFrame') as HTMLIFrameElement;
   const open = (src: string, title: string) => { frame.title = title; frame.src = src; modal!.classList.remove('hidden'); document.body.style.overflow = 'hidden'; document.documentElement.classList.add('menu-open'); };
