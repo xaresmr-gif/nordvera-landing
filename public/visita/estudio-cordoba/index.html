@@ -253,3 +253,4 @@ start().catch(e=>{
  console.error(e);let tmp=document.createElement('canvas');soft=tmp.getContext('2d');cv.replaceWith(tmp);tmp.id='screen';for(let name of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onlostpointercapture','onwheel'])tmp[name]=cv[name];cv=tmp;ready=false;vrIndex=-1;$('modes').hidden=true;go(0);requestAnimationFrame(tick)
 })
 </script></html>
+<script src="/recorridos/quiero.js" defer></script>
